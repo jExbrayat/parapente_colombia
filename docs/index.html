@@ -15,7 +15,7 @@
    Pour changer une image : modifier les variables --img-* ci-dessous.
    ============================================================ */
 :root{
-  --img-hero:url("https://images.unsplash.com/photo-1601024445121-e5b82f020549?auto=format&fit=crop&w=2000&q=80");
+  --img-hero:url("assets/hero.jpg");
   --img-1:url("https://images.unsplash.com/photo-1522163182402-834f871fd851?auto=format&fit=crop&w=1200&q=80");
   --img-2:url("https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=1200&q=80");
   --img-3:url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80");
@@ -72,7 +72,7 @@ header{position:absolute;inset:0 0 auto;z-index:10;color:#fff}
 
 /* --- Hero --- */
 .hero{min-height:100svh;display:flex;align-items:flex-end;color:#fff;padding:0 0 70px;
-  background:linear-gradient(180deg,rgba(15,30,38,.35) 0%,rgba(15,30,38,.05) 40%,rgba(15,30,38,.65) 100%),var(--img-hero) center/cover,var(--sky-deep)}
+  background:linear-gradient(180deg,rgba(15,30,38,.35) 0%,rgba(15,30,38,.05) 40%,rgba(15,30,38,.65) 100%),var(--img-hero),var(--sky-deep);background-size:cover;background-position:center 42%}
 .hero h1{font-size:clamp(2.8rem,9vw,6.4rem);max-width:13ch}
 .hero h1 em{font-style:italic;color:#f3c9a8}
 .hero p{max-width:46ch;margin:22px 0 32px;font-size:1.1rem;opacity:.92}
@@ -256,7 +256,7 @@ footer{background:var(--ink);color:#d8dcdc;padding:80px 0 30px}
         <div class="card-body">
           <span class="dur">15 minutos</span>
           <h3>Vuelo Clásico</h3>
-          <div class="price">$180.000 <small>COP / persona</small></div>
+          <div class="price">$130.000 <small>COP / persona</small></div>
           <ul><li>Piloto certificado</li><li>Fotos y video GoPro</li><li>Seguro de vuelo</li></ul>
           <a href="#reserva" class="btn btn-ghost">Reservar</a>
         </div>
@@ -267,7 +267,7 @@ footer{background:var(--ink);color:#d8dcdc;padding:80px 0 30px}
         <div class="card-body">
           <span class="dur">25 minutos</span>
           <h3>Vuelo Panorámico</h3>
-          <div class="price">$240.000 <small>COP / persona</small></div>
+          <div class="price">$150.000 <small>COP / persona</small></div>
           <ul><li>Piloto certificado</li><li>Fotos y video GoPro</li><li>Seguro de vuelo</li><li>Vista completa del valle</li></ul>
           <a href="#reserva" class="btn btn-dark">Reservar</a>
         </div>
@@ -277,7 +277,7 @@ footer{background:var(--ink);color:#d8dcdc;padding:80px 0 30px}
         <div class="card-body">
           <span class="dur">40 minutos</span>
           <h3>Vuelo Extremo</h3>
-          <div class="price">$320.000 <small>COP / persona</small></div>
+          <div class="price">$180.000 <small>COP / persona</small></div>
           <ul><li>Piloto certificado</li><li>Fotos y video GoPro</li><li>Seguro de vuelo</li><li>Acrobacias opcionales</li></ul>
           <a href="#reserva" class="btn btn-ghost">Reservar</a>
         </div>
@@ -316,7 +316,7 @@ footer{background:var(--ink);color:#d8dcdc;padding:80px 0 30px}
         <span class="slot">16:30<small>1 cupo</small></span>
       </div>
       <div class="w-sum">
-        <div><small style="color:var(--muted)">Vuelo Panorámico · 2 personas</small><div class="price" style="font-size:1.6rem">$480.000</div></div>
+        <div><small style="color:var(--muted)">Vuelo Panorámico · 2 personas</small><div class="price" style="font-size:1.6rem">$300.000</div></div>
         <a href="#" class="btn btn-primary">Pagar</a>
       </div>
       <div class="pay"><span>Visa</span><span>Mastercard</span><span>PSE</span><span>Nequi</span><span>Pago seguro con Wompi</span></div>
