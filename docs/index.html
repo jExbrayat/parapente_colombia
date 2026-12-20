@@ -64,7 +64,7 @@ header{position:absolute;inset:0 0 auto;z-index:10;color:#fff}
 .nav ul a{opacity:.9}.nav ul a:hover{opacity:1}
 .nav-right{display:flex;align-items:center;gap:14px}
 .lang{font-size:.82rem;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:5px 10px;letter-spacing:.06em}
-.lang b{font-weight:600}.lang span{opacity:.6}
+.lang{background:none;color:inherit;font:inherit;font-size:.82rem;cursor:pointer}.lang b{font-weight:400;opacity:.55;transition:opacity .2s}.lang b.on{font-weight:600;opacity:1}
 .nav .btn{padding:10px 18px;display:none}
 .burger{width:28px;height:18px;display:flex;flex-direction:column;justify-content:space-between}
 .burger i{height:2px;background:#fff;display:block}
@@ -217,7 +217,7 @@ footer{background:var(--ink);color:#d8dcdc;padding:80px 0 30px}
       <li><a href="#faq">Preguntas</a></li>
     </ul>
     <div class="nav-right">
-      <span class="lang"><b>ES</b> <span>/ EN</span></span>
+      <button type="button" class="lang" id="lang" aria-label="Cambiar idioma / Change language"><b data-l="es">ES</b> / <b data-l="en">EN</b></button>
       <a href="#reserva" class="btn btn-primary">Reservar</a>
       <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
     </div>
@@ -440,6 +440,84 @@ footer{background:var(--ink);color:#d8dcdc;padding:80px 0 30px}
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---- Traduction ES -> EN ---- */
+const EN={
+"Vuelos":"Flights","Reservar":"Book","Cursos":"Courses","Regalos":"Gifts","Preguntas":"FAQ",
+"Vuela sobre":"Fly over",
+"Vuelos en parapente biplaza con pilotos certificados, sobre la meseta de Ruitoque y el valle de Floridablanca. Sin experiencia previa.":"Tandem paragliding flights with certified pilots over the Ruitoque plateau and the Floridablanca valley. No experience needed.",
+"Reservar tu vuelo":"Book your flight","Ver vuelos y precios":"See flights & prices",
+"años de vuelo":"years flying","pasajeros":"passengers","en Google":"on Google",
+"Vuelos en tándem":"Tandem flights","Elige tu vuelo":"Choose your flight",
+"Todos incluyen piloto certificado, equipo completo, seguro y fotos y video GoPro de tu vuelo.":"Every flight includes a certified pilot, full gear, insurance, and GoPro photos and video of your flight.",
+"15 minutos":"15 minutes","25 minutos":"25 minutes","40 minutos":"40 minutes",
+"Vuelo Clásico":"Classic Flight","Vuelo Panorámico":"Panoramic Flight","Vuelo Extremo":"Extreme Flight",
+"COP / persona":"COP / person","Piloto certificado":"Certified pilot","Fotos y video GoPro":"GoPro photos & video",
+"Seguro de vuelo":"Flight insurance","Vista completa del valle":"Full view of the valley","Acrobacias opcionales":"Optional acrobatics",
+"El más elegido":"Most popular","Muy pronto":"Coming soon",
+"Reserva y paga en línea, en dos minutos":"Book and pay online in two minutes",
+"Elige el día y la hora, paga con tarjeta, PSE o Nequi, y recibe tu confirmación al instante. Si el clima no acompaña, reprogramamos sin costo.":"Pick a day and time, pay by card, PSE or Nequi, and get your confirmation instantly. If the weather doesn't cooperate, we reschedule for free.",
+"Elige tu vuelo y la fecha":"Choose your flight and date","Escoge un horario disponible":"Pick an available time slot",
+"Paga de forma segura y recibe tu confirmación por correo":"Pay securely and receive your confirmation by email",
+"Enero 2027":"January 2027","Completo":"Full","3 cupos":"3 spots","2 cupos":"2 spots","4 cupos":"4 spots","1 cupo":"1 spot",
+"Vuelo Panorámico · 2 personas":"Panoramic Flight · 2 people","Pagar":"Pay","Pago seguro con Wompi":"Secure payment with Wompi",
+"Escuela de parapente":"Paragliding school","Aprende a volar solo":"Learn to fly solo",
+"Ruitoque es uno de los mejores sitios de Sudamérica para aprender: vientos constantes, despegue amplio y vuelo casi todo el año. Nuestros instructores te acompañan desde el primer inflado hasta tu primer vuelo solo.":"Ruitoque is one of the best places in South America to learn: steady winds, a wide launch and flyable conditions almost all year round. Our instructors guide you from your first inflation to your first solo flight.",
+"Bautizo de vuelo":"Discovery day","Un día de introducción en tierra y en pendiente.":"A one-day introduction on the ground and on the training slope.",
+"Curso piloto básico":"Basic pilot course","Teoría, práctica en pendiente y vuelos solos con radio.":"Theory, slope practice and radio-guided solo flights.",
+"Perfeccionamiento":"Advanced training","Térmicas, aterrizaje de precisión y vuelo de distancia.":"Thermals, precision landing and cross-country flying.",
+"Consultar":"Ask us","Más información":"Learn more",
+"Por qué volar con nosotros":"Why fly with us","Tu seguridad es nuestro oficio":"Your safety is our craft",
+"Pilotos certificados":"Certified pilots","Instructores avalados por la federación, con miles de vuelos en tándem.":"Federation-approved instructors with thousands of tandem flights.",
+"Equipo homologado":"Certified equipment","Velas y arneses certificados EN, revisados periódicamente, con paracaídas de emergencia.":"EN-certified wings and harnesses, inspected regularly, with reserve parachutes.",
+"Un sitio excepcional":"An exceptional site","La meseta de Ruitoque ofrece condiciones de vuelo estables casi todos los días del año.":"The Ruitoque plateau offers stable flying conditions almost every day of the year.",
+"Clima bajo control":"Weather under control","Si el viento no es seguro, no volamos: reprogramamos tu vuelo o te devolvemos el dinero.":"If the wind isn't safe, we don't fly: we reschedule your flight or refund you.",
+"A 20 minutos del centro de Bucaramanga · 1.400 m s. n. m.":"20 minutes from downtown Bucaramanga · 1,400 m above sea level",
+"Opiniones":"Reviews","Lo que dicen quienes volaron":"What our flyers say","Más de 1.200 reseñas en Google":"Over 1,200 Google reviews",
+"“Tenía miedo y terminé pidiendo otro vuelo. El piloto me explicó todo y la vista del valle es increíble.”":"“I was scared and ended up asking for another flight. The pilot explained everything and the view of the valley is incredible.”",
+"“Fuimos en familia, todo muy organizado y seguro. El vuelo al atardecer es espectacular.”":"“We went as a family, everything was well organized and safe. The sunset flight is spectacular.”",
+"Bogotá · hace 2 semanas":"Bogotá · 2 weeks ago","Alemania · hace 1 mes":"Germany · 1 month ago","Medellín · hace 3 meses":"Medellín · 3 months ago",
+"Tarjetas de regalo":"Gift cards","Regala el cielo":"Give the sky",
+"Una experiencia que no se olvida. Elige el vuelo, añade un mensaje y recibe la tarjeta por correo, lista para imprimir o enviar. Válida 12 meses.":"An unforgettable experience. Choose the flight, add a message and get the card by email, ready to print or send. Valid for 12 months.",
+"Comprar una tarjeta":"Buy a gift card","Tarjeta de regalo":"Gift card","Para: Camila · De: Juan":"To: Camila · From: Juan",
+"Preguntas frecuentes":"Frequently asked questions","Antes de volar":"Before you fly",
+"¿Otra duda? Escríbenos por WhatsApp y te respondemos enseguida.":"Another question? Message us on WhatsApp and we'll reply right away.",
+"¿Qué debo llevar?":"What should I bring?",
+"Ropa cómoda, zapatos cerrados (tenis), gafas de sol y una chaqueta ligera. Nosotros ponemos el casco y todo el equipo.":"Comfortable clothes, closed shoes (sneakers), sunglasses and a light jacket. We provide the helmet and all the gear.",
+"¿Qué pasa si hace mal tiempo?":"What if the weather is bad?",
+"Volamos solo con condiciones seguras. Si el clima no lo permite, reprogramamos tu vuelo sin costo o te devolvemos el dinero.":"We only fly in safe conditions. If the weather doesn't allow it, we reschedule your flight for free or refund you.",
+"¿Hay límite de edad o de peso?":"Is there an age or weight limit?",
+"Desde los 5 años con autorización de los padres, y hasta 110 kg aproximadamente. Consúltanos para casos particulares.":"From age 5 with parental consent, and up to about 110 kg. Contact us for special cases.",
+"¿Es seguro?":"Is it safe?",
+"Vuelas con un piloto certificado, equipo homologado con paracaídas de reserva y seguro incluido. La seguridad es la base de todo lo que hacemos.":"You fly with a certified pilot, certified gear with a reserve parachute, and insurance included. Safety is the foundation of everything we do.",
+"¿Necesito experiencia?":"Do I need experience?",
+"Ninguna. El piloto se encarga de todo; tú solo corres unos pasos en el despegue y disfrutas.":"None. The pilot handles everything; you just run a few steps at takeoff and enjoy.",
+"¿Listo para despegar?":"Ready for takeoff?","Escribir por WhatsApp":"Message us on WhatsApp",
+"Vuelos en parapente biplaza y escuela de vuelo en la meseta de Ruitoque, Floridablanca, Santander.":"Tandem paragliding flights and flight school on the Ruitoque plateau, Floridablanca, Santander.",
+"Contacto":"Contact","Todos los días, 8:00 – 18:00":"Every day, 8:00 am – 6:00 pm","Ubicación":"Location",
+"Parque de vuelo Ruitoque":"Ruitoque flying park","Ver en Google Maps":"View on Google Maps","Síguenos":"Follow us",
+"Prototipo de diseño · contenido y precios de ejemplo":"Design prototype · sample content and prices"
+};
+const DOW_EN=["M","T","W","T","F","S","S"];
+const nodes=[];
+(function walk(n){for(const c of n.childNodes){
+  if(c.nodeType===3){const k=c.nodeValue.replace(/\s+/g,' ').trim();if(EN[k])nodes.push([c,c.nodeValue,c.nodeValue.replace(k,EN[k])])}
+  else if(c.nodeType===1&&!/^(SCRIPT|STYLE)$/.test(c.tagName))walk(c)}})(document.body);
+const dows=[...document.querySelectorAll('.cal .dow')].map((el,i)=>[el,el.textContent,DOW_EN[i]]);
+const meta={es:{t:document.title,d:document.querySelector('meta[name=description]').content},
+ en:{t:"Parapente Colombia · Tandem paragliding in Bucaramanga",d:"Tandem paragliding flights over the Chicamocha Canyon and the Ruitoque plateau, Bucaramanga."}};
+function setLang(l){
+  const en=l==='en';
+  nodes.forEach(([n,es,e])=>n.nodeValue=en?e:es);
+  dows.forEach(([el,es,e])=>el.textContent=en?e:es);
+  document.documentElement.lang=l;document.title=meta[l].t;
+  document.querySelector('meta[name=description]').content=meta[l].d;
+  document.querySelectorAll('#lang b').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+document.getElementById('lang').addEventListener('click',()=>setLang(document.documentElement.lang==='en'?'es':'en'));
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+setLang(saved||((navigator.language||'').startsWith('es')?'es':'en'));
 </script>
 </body>
 </html>
