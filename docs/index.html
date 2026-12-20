@@ -629,7 +629,7 @@ function setLang(l){
 }
 document.getElementById('lang').addEventListener('click',()=>setLang(document.documentElement.lang==='en'?'es':'en'));
 let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
-setLang(saved||((navigator.language||'').startsWith('es')?'es':'en'));
+setLang(saved||'es');
 </script>
 </body>
 </html>
