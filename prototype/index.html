@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parapente Colombia · Vuelos en tándem en Bucaramanga</title>
+<meta name="description" content="Vuelos en parapente biplaza sobre el Cañón del Chicamocha y la meseta de Ruitoque, Bucaramanga.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   PROTOTYPE STATIQUE : images = placeholders Unsplash,
+   prix et textes = à valider avec l'agence.
+   Pour changer une image : modifier les variables --img-* ci-dessous.
+   ============================================================ */
+:root{
+  --img-hero:url("https://images.unsplash.com/photo-1601024445121-e5b82f020549?auto=format&fit=crop&w=2000&q=80");
+  --img-1:url("https://images.unsplash.com/photo-1522163182402-834f871fd851?auto=format&fit=crop&w=1200&q=80");
+  --img-2:url("https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=1200&q=80");
+  --img-3:url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80");
+  --img-curso:url("https://images.unsplash.com/photo-1475257026007-0753d5429e10?auto=format&fit=crop&w=1400&q=80");
+  --img-why:url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80");
+
+  --sky:#2f6f8f;        /* bleu ciel andin */
+  --sky-deep:#1d4458;
+  --green:#3f5f3a;      /* vert des montagnes */
+  --earth:#c0643b;      /* terre de Santander */
+  --sand:#f4efe6;
+  --paper:#fbf9f5;
+  --ink:#1f2a2e;
+  --muted:#5d6a6e;
+  --line:#e3ddd2;
+  --radius:14px;
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"Inter",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,5vw,3.2rem)}
+h3{font-size:1.5rem}
+.eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--earth);font-weight:600;margin-bottom:14px;display:block}
+.lead{color:var(--muted);max-width:56ch;font-size:1.08rem}
+section{padding:96px 0}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:600;font-size:.95rem;transition:transform .2s,background .2s;cursor:pointer;border:0}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--earth);color:#fff}
+.btn-primary:hover{background:#a9542f}
+.btn-ghost{border:1.5px solid currentColor;background:transparent}
+.btn-dark{background:var(--ink);color:#fff}
+.photo{background:var(--sky) center/cover no-repeat;border-radius:var(--radius)}
+
+/* --- Header --- */
+header{position:absolute;inset:0 0 auto;z-index:10;color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.3rem}
+.logo svg{width:34px;height:34px}
+.nav ul{display:none;list-style:none;gap:30px;font-size:.93rem}
+.nav ul a{opacity:.9}.nav ul a:hover{opacity:1}
+.nav-right{display:flex;align-items:center;gap:14px}
+.lang{font-size:.82rem;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:5px 10px;letter-spacing:.06em}
+.lang b{font-weight:600}.lang span{opacity:.6}
+.nav .btn{padding:10px 18px;display:none}
+.burger{width:28px;height:18px;display:flex;flex-direction:column;justify-content:space-between}
+.burger i{height:2px;background:#fff;display:block}
+@media(min-width:960px){.nav ul{display:flex}.nav .btn{display:inline-flex}.burger{display:none}}
+
+/* --- Hero --- */
+.hero{min-height:100svh;display:flex;align-items:flex-end;color:#fff;padding:0 0 70px;
+  background:linear-gradient(180deg,rgba(15,30,38,.35) 0%,rgba(15,30,38,.05) 40%,rgba(15,30,38,.65) 100%),var(--img-hero) center/cover,var(--sky-deep)}
+.hero h1{font-size:clamp(2.8rem,9vw,6.4rem);max-width:13ch}
+.hero h1 em{font-style:italic;color:#f3c9a8}
+.hero p{max-width:46ch;margin:22px 0 32px;font-size:1.1rem;opacity:.92}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:28px;margin-top:54px;padding-top:24px;border-top:1px solid rgba(255,255,255,.25);font-size:.9rem}
+.hero-meta strong{display:block;font-family:var(--serif);font-size:1.7rem;font-weight:400}
+
+/* --- Vuelos --- */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:50px}
+.cards{display:grid;gap:24px}
+@media(min-width:820px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.card .photo{aspect-ratio:4/3;border-radius:0}
+.card-body{padding:26px;display:flex;flex-direction:column;gap:14px;flex:1}
+.card .dur{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green);font-weight:600}
+.price{font-family:var(--serif);font-size:2.1rem}
+.price small{font-family:var(--sans);font-size:.85rem;color:var(--muted)}
+.card ul{list-style:none;font-size:.94rem;color:var(--muted);display:grid;gap:7px}
+.card li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--earth);margin-right:10px;vertical-align:middle}
+.card .btn{margin-top:auto;justify-content:center}
+.card.featured{border-color:var(--ink);position:relative}
+.tag{position:absolute;top:16px;left:16px;background:var(--paper);color:var(--ink);font-size:.75rem;font-weight:600;padding:6px 12px;border-radius:999px}
+
+/* --- Reserva --- */
+.booking{background:var(--sky-deep);color:#fff}
+.booking .lead{color:rgba(255,255,255,.75)}
+.booking-grid{display:grid;gap:50px;align-items:center}
+@media(min-width:960px){.booking-grid{grid-template-columns:1fr 1.1fr}}
+.steps{list-style:none;margin-top:34px;display:grid;gap:18px;counter-reset:s}
+.steps li{display:flex;gap:16px;align-items:baseline;counter-increment:s}
+.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--serif);color:#f3c9a8;font-size:1.2rem}
+.widget{background:var(--paper);color:var(--ink);border-radius:20px;padding:26px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.w-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.w-top strong{font-family:var(--serif);font-size:1.3rem;font-weight:400}
+.w-arrows{display:flex;gap:8px}.w-arrows span{width:32px;height:32px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:.9rem}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:.88rem}
+.cal .dow{font-size:.72rem;color:var(--muted);padding-bottom:6px;text-transform:uppercase}
+.cal span{padding:9px 0;border-radius:8px}
+.cal .off{color:#c2bcb2}
+.cal .ok{background:#e9efe6;color:var(--green);font-weight:500}
+.cal .sel{background:var(--ink);color:#fff}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.slot{border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:.88rem}
+.slot small{display:block;color:var(--muted);font-size:.72rem}
+.slot.on{border-color:var(--earth);background:#fbeee6}
+.slot.full{opacity:.45;text-decoration:line-through}
+.w-sum{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:18px;gap:12px;flex-wrap:wrap}
+.pay{display:flex;gap:6px;font-size:.7rem;color:var(--muted);margin-top:14px;flex-wrap:wrap}
+.pay span{border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+
+/* --- Curso --- */
+.split{display:grid;gap:40px;align-items:center}
+@media(min-width:900px){.split{grid-template-columns:1fr 1fr;gap:80px}}
+.split .photo{aspect-ratio:4/5}
+.levels{margin-top:30px;border-top:1px solid var(--line)}
+.level{display:flex;justify-content:space-between;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.level p{color:var(--muted);font-size:.92rem}
+.level b{font-family:var(--serif);font-weight:400;font-size:1.2rem;white-space:nowrap}
+
+/* --- Por qué --- */
+.why{background:var(--sand)}
+.why-grid{display:grid;gap:40px}
+@media(min-width:900px){.why-grid{grid-template-columns:1.1fr 1fr;gap:70px}}
+.feats{display:grid;gap:30px;margin-top:40px}
+@media(min-width:600px){.feats{grid-template-columns:1fr 1fr}}
+.feat h3{font-size:1.25rem;margin-bottom:8px}
+.feat p{color:var(--muted);font-size:.95rem}
+.feat .n{font-family:var(--serif);color:var(--earth);font-size:.95rem;display:block;margin-bottom:10px}
+.why .photo{min-height:420px;position:relative}
+.place{position:absolute;left:20px;bottom:20px;right:20px;background:var(--paper);border-radius:12px;padding:16px 18px;font-size:.88rem}
+.place strong{font-family:var(--serif);font-weight:400;font-size:1.1rem;display:block}
+
+/* --- Opiniones --- */
+.reviews{display:grid;gap:20px}
+@media(min-width:820px){.reviews{grid-template-columns:repeat(3,1fr)}}
+.review{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:#fff}
+.stars{color:#d9a23a;letter-spacing:2px;margin-bottom:14px}
+.review p{font-family:var(--serif);font-size:1.12rem;line-height:1.45}
+.who{display:flex;align-items:center;gap:12px;margin-top:20px;font-size:.88rem}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:600}
+.who span{color:var(--muted);display:block;font-size:.8rem}
+.gscore{display:flex;align-items:center;gap:14px;font-size:.92rem;color:var(--muted)}
+.gscore strong{font-family:var(--serif);font-size:2.4rem;color:var(--ink);font-weight:400}
+
+/* --- Regalo --- */
+.gift{background:var(--green);color:#fff;border-radius:24px;padding:clamp(34px,6vw,70px);display:grid;gap:40px;align-items:center}
+@media(min-width:900px){.gift{grid-template-columns:1.2fr 1fr}}
+.gift .lead{color:rgba(255,255,255,.8)}
+.voucher{aspect-ratio:1.6;background:var(--paper);color:var(--ink);border-radius:16px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-3deg);box-shadow:0 30px 50px -25px rgba(0,0,0,.5);position:relative;overflow:hidden}
+.voucher::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;border:26px solid #f3c9a8;opacity:.6}
+.voucher .v-amt{font-family:var(--serif);font-size:2.4rem}
+.voucher small{color:var(--muted);letter-spacing:.14em;text-transform:uppercase;font-size:.7rem}
+
+/* --- FAQ --- */
+.faq-grid{display:grid;gap:40px}
+@media(min-width:900px){.faq-grid{grid-template-columns:1fr 1.6fr;gap:80px}}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-weight:500;font-size:1.05rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--serif);font-size:1.5rem;line-height:1;color:var(--earth);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:12px;max-width:60ch}
+
+/* --- Footer --- */
+footer{background:var(--ink);color:#d8dcdc;padding:80px 0 30px}
+.f-cta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:30px;padding-bottom:60px;border-bottom:1px solid rgba(255,255,255,.12)}
+.f-cta h2{color:#fff;max-width:14ch}
+.wa{background:#25d366;color:#0b2e17}
+.f-grid{display:grid;gap:36px;padding:50px 0;font-size:.93rem}
+@media(min-width:800px){.f-grid{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+.f-grid h4{color:#fff;font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+.f-grid li{list-style:none;margin-bottom:8px}
+.f-grid a:hover{color:#fff}
+.social{display:flex;gap:10px}
+.social a{width:40px;height:40px;border:1px solid rgba(255,255,255,.25);border-radius:50%;display:grid;place-items:center}
+.social svg{width:17px;height:17px;fill:currentColor}
+.f-bottom{font-size:.8rem;color:#8a9494;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:26px;border-top:1px solid rgba(255,255,255,.12)}
+
+/* WhatsApp flottant */
+.wa-float{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 25px -8px rgba(0,0,0,.4);z-index:20}
+.wa-float svg{width:28px;height:28px;fill:#fff}
+
+/* Fondu au scroll */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo" aria-label="Parapente Colombia">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 16c4-7 26-7 30 0"/><path d="M5 16l15 15M35 16L20 31M14 13l6 18M26 13l-6 18"/><circle cx="20" cy="33" r="1.8" fill="currentColor"/></svg>
+      Parapente Colombia
+    </a>
+    <ul>
+      <li><a href="#vuelos">Vuelos</a></li>
+      <li><a href="#reserva">Reservar</a></li>
+      <li><a href="#cursos">Cursos</a></li>
+      <li><a href="#regalo">Regalos</a></li>
+      <li><a href="#faq">Preguntas</a></li>
+    </ul>
+    <div class="nav-right">
+      <span class="lang"><b>ES</b> <span>/ EN</span></span>
+      <a href="#reserva" class="btn btn-primary">Reservar</a>
+      <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow" style="color:#f3c9a8">Ruitoque · Bucaramanga · Santander</span>
+    <h1>Vuela sobre <em>Santander</em></h1>
+    <p>Vuelos en parapente biplaza con pilotos certificados, sobre la meseta de Ruitoque y el valle de Floridablanca. Sin experiencia previa.</p>
+    <div class="hero-actions">
+      <a href="#reserva" class="btn btn-primary">Reservar tu vuelo</a>
+      <a href="#vuelos" class="btn btn-ghost">Ver vuelos y precios</a>
+    </div>
+    <div class="hero-meta">
+      <div><strong>+15</strong>años de vuelo</div>
+      <div><strong>+20.000</strong>pasajeros</div>
+      <div><strong>4,9</strong>en Google</div>
+    </div>
+  </div>
+</section>
+
+<section id="vuelos">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <span class="eyebrow">Vuelos en tándem</span>
+        <h2>Elige tu vuelo</h2>
+      </div>
+      <p class="lead">Todos incluyen piloto certificado, equipo completo, seguro y fotos y video GoPro de tu vuelo.</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="photo" style="background-image:var(--img-1)"></div>
+        <div class="card-body">
+          <span class="dur">15 minutos</span>
+          <h3>Vuelo Clásico</h3>
+          <div class="price">$180.000 <small>COP / persona</small></div>
+          <ul><li>Piloto certificado</li><li>Fotos y video GoPro</li><li>Seguro de vuelo</li></ul>
+          <a href="#reserva" class="btn btn-ghost">Reservar</a>
+        </div>
+      </article>
+      <article class="card featured reveal">
+        <span class="tag">El más elegido</span>
+        <div class="photo" style="background-image:var(--img-2)"></div>
+        <div class="card-body">
+          <span class="dur">25 minutos</span>
+          <h3>Vuelo Panorámico</h3>
+          <div class="price">$240.000 <small>COP / persona</small></div>
+          <ul><li>Piloto certificado</li><li>Fotos y video GoPro</li><li>Seguro de vuelo</li><li>Vista completa del valle</li></ul>
+          <a href="#reserva" class="btn btn-dark">Reservar</a>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="photo" style="background-image:var(--img-3)"></div>
+        <div class="card-body">
+          <span class="dur">40 minutos</span>
+          <h3>Vuelo Extremo</h3>
+          <div class="price">$320.000 <small>COP / persona</small></div>
+          <ul><li>Piloto certificado</li><li>Fotos y video GoPro</li><li>Seguro de vuelo</li><li>Acrobacias opcionales</li></ul>
+          <a href="#reserva" class="btn btn-ghost">Reservar</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="reserva" class="booking">
+  <div class="wrap booking-grid">
+    <div class="reveal">
+      <span class="eyebrow" style="color:#f3c9a8">Muy pronto</span>
+      <h2>Reserva y paga en línea, en dos minutos</h2>
+      <p class="lead" style="margin-top:18px">Elige el día y la hora, paga con tarjeta, PSE o Nequi, y recibe tu confirmación al instante. Si el clima no acompaña, reprogramamos sin costo.</p>
+      <ol class="steps">
+        <li>Elige tu vuelo y la fecha</li>
+        <li>Escoge un horario disponible</li>
+        <li>Paga de forma segura y recibe tu confirmación por correo</li>
+      </ol>
+    </div>
+    <div class="widget reveal" aria-label="Vista previa del sistema de reservas">
+      <div class="w-top"><strong>Enero 2027</strong><div class="w-arrows"><span>&lsaquo;</span><span>&rsaquo;</span></div></div>
+      <div class="cal">
+        <span class="dow">L</span><span class="dow">M</span><span class="dow">M</span><span class="dow">J</span><span class="dow">V</span><span class="dow">S</span><span class="dow">D</span>
+        <span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="ok">1</span><span class="ok">2</span><span class="ok">3</span>
+        <span class="ok">4</span><span class="ok">5</span><span class="off">6</span><span class="ok">7</span><span class="ok">8</span><span class="sel">9</span><span class="ok">10</span>
+        <span class="ok">11</span><span class="ok">12</span><span class="ok">13</span><span class="ok">14</span><span class="ok">15</span><span class="ok">16</span><span class="ok">17</span>
+        <span class="off">18</span><span class="ok">19</span><span class="ok">20</span><span class="ok">21</span><span class="ok">22</span><span class="ok">23</span><span class="ok">24</span>
+        <span class="ok">25</span><span class="ok">26</span><span class="ok">27</span><span class="ok">28</span><span class="ok">29</span><span class="ok">30</span><span class="ok">31</span>
+      </div>
+      <div class="slots">
+        <span class="slot full">9:00<small>Completo</small></span>
+        <span class="slot">10:30<small>3 cupos</small></span>
+        <span class="slot on">13:00<small>2 cupos</small></span>
+        <span class="slot">15:00<small>4 cupos</small></span>
+        <span class="slot">16:30<small>1 cupo</small></span>
+      </div>
+      <div class="w-sum">
+        <div><small style="color:var(--muted)">Vuelo Panorámico · 2 personas</small><div class="price" style="font-size:1.6rem">$480.000</div></div>
+        <a href="#" class="btn btn-primary">Pagar</a>
+      </div>
+      <div class="pay"><span>Visa</span><span>Mastercard</span><span>PSE</span><span>Nequi</span><span>Pago seguro con Wompi</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="cursos">
+  <div class="wrap split">
+    <div class="photo reveal" style="background-image:var(--img-curso)"></div>
+    <div class="reveal">
+      <span class="eyebrow">Escuela de parapente</span>
+      <h2>Aprende a volar solo</h2>
+      <p class="lead" style="margin-top:18px">Ruitoque es uno de los mejores sitios de Sudamérica para aprender: vientos constantes, despegue amplio y vuelo casi todo el año. Nuestros instructores te acompañan desde el primer inflado hasta tu primer vuelo solo.</p>
+      <div class="levels">
+        <div class="level"><div><h3>Bautizo de vuelo</h3><p>Un día de introducción en tierra y en pendiente.</p></div><b>$350.000</b></div>
+        <div class="level"><div><h3>Curso piloto básico</h3><p>Teoría, práctica en pendiente y vuelos solos con radio.</p></div><b>$3.800.000</b></div>
+        <div class="level"><div><h3>Perfeccionamiento</h3><p>Térmicas, aterrizaje de precisión y vuelo de distancia.</p></div><b>Consultar</b></div>
+      </div>
+      <a href="#" class="btn btn-dark" style="margin-top:30px">Más información</a>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap why-grid">
+    <div class="reveal">
+      <span class="eyebrow">Por qué volar con nosotros</span>
+      <h2>Tu seguridad es nuestro oficio</h2>
+      <div class="feats">
+        <div class="feat"><span class="n">01</span><h3>Pilotos certificados</h3><p>Instructores avalados por la federación, con miles de vuelos en tándem.</p></div>
+        <div class="feat"><span class="n">02</span><h3>Equipo homologado</h3><p>Velas y arneses certificados EN, revisados periódicamente, con paracaídas de emergencia.</p></div>
+        <div class="feat"><span class="n">03</span><h3>Un sitio excepcional</h3><p>La meseta de Ruitoque ofrece condiciones de vuelo estables casi todos los días del año.</p></div>
+        <div class="feat"><span class="n">04</span><h3>Clima bajo control</h3><p>Si el viento no es seguro, no volamos: reprogramamos tu vuelo o te devolvemos el dinero.</p></div>
+      </div>
+    </div>
+    <div class="photo reveal" style="background-image:var(--img-why)">
+      <div class="place"><strong>Ruitoque, Floridablanca</strong>A 20 minutos del centro de Bucaramanga · 1.400 m s. n. m.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="eyebrow">Opiniones</span><h2>Lo que dicen quienes volaron</h2></div>
+      <div class="gscore"><strong>4,9</strong><div><span class="stars">★★★★★</span><br>Más de 1.200 reseñas en Google</div></div>
+    </div>
+    <div class="reviews">
+      <div class="review reveal"><div class="stars">★★★★★</div><p>“Tenía miedo y terminé pidiendo otro vuelo. El piloto me explicó todo y la vista del valle es increíble.”</p><div class="who"><span class="avatar">LM</span><div>Laura M.<span>Bogotá · hace 2 semanas</span></div></div></div>
+      <div class="review reveal"><div class="stars">★★★★★</div><p>“Best thing we did in Colombia. Super professional team and the GoPro video is amazing.”</p><div class="who"><span class="avatar" style="background:var(--sky)">TK</span><div>Tom K.<span>Alemania · hace 1 mes</span></div></div></div>
+      <div class="review reveal"><div class="stars">★★★★★</div><p>“Fuimos en familia, todo muy organizado y seguro. El vuelo al atardecer es espectacular.”</p><div class="who"><span class="avatar" style="background:var(--earth)">AR</span><div>Andrés R.<span>Medellín · hace 3 meses</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="regalo" style="padding-top:0">
+  <div class="wrap">
+    <div class="gift reveal">
+      <div>
+        <span class="eyebrow" style="color:#f3c9a8">Tarjetas de regalo</span>
+        <h2>Regala el cielo</h2>
+        <p class="lead" style="margin-top:18px">Una experiencia que no se olvida. Elige el vuelo, añade un mensaje y recibe la tarjeta por correo, lista para imprimir o enviar. Válida 12 meses.</p>
+        <a href="#" class="btn btn-primary" style="margin-top:28px">Comprar una tarjeta</a>
+      </div>
+      <div class="voucher">
+        <div><small>Tarjeta de regalo</small><div class="logo" style="margin-top:6px;font-size:1.1rem">Parapente Colombia</div></div>
+        <div><div class="v-amt">Vuelo Panorámico</div><small>Para: Camila · De: Juan</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap faq-grid">
+    <div class="reveal">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2>Antes de volar</h2>
+      <p class="lead" style="margin-top:18px">¿Otra duda? Escríbenos por WhatsApp y te respondemos enseguida.</p>
+    </div>
+    <div class="reveal">
+      <details open><summary>¿Qué debo llevar?</summary><p>Ropa cómoda, zapatos cerrados (tenis), gafas de sol y una chaqueta ligera. Nosotros ponemos el casco y todo el equipo.</p></details>
+      <details><summary>¿Qué pasa si hace mal tiempo?</summary><p>Volamos solo con condiciones seguras. Si el clima no lo permite, reprogramamos tu vuelo sin costo o te devolvemos el dinero.</p></details>
+      <details><summary>¿Hay límite de edad o de peso?</summary><p>Desde los 5 años con autorización de los padres, y hasta 110 kg aproximadamente. Consúltanos para casos particulares.</p></details>
+      <details><summary>¿Es seguro?</summary><p>Vuelas con un piloto certificado, equipo homologado con paracaídas de reserva y seguro incluido. La seguridad es la base de todo lo que hacemos.</p></details>
+      <details><summary>¿Necesito experiencia?</summary><p>Ninguna. El piloto se encarga de todo; tú solo corres unos pasos en el despegue y disfrutas.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-cta">
+      <h2>¿Listo para despegar?</h2>
+      <div class="hero-actions">
+        <a href="#reserva" class="btn btn-primary">Reservar tu vuelo</a>
+        <a href="#" class="btn wa">Escribir por WhatsApp</a>
+      </div>
+    </div>
+    <div class="f-grid">
+      <div>
+        <a href="#" class="logo" style="color:#fff">Parapente Colombia</a>
+        <p style="margin-top:14px;max-width:34ch">Vuelos en parapente biplaza y escuela de vuelo en la meseta de Ruitoque, Floridablanca, Santander.</p>
+      </div>
+      <div><h4>Contacto</h4><ul><li>+57 300 000 0000</li><li>hola@parapentecolombia.com</li><li>Todos los días, 8:00 – 18:00</li></ul></div>
+      <div><h4>Ubicación</h4><ul><li>Parque de vuelo Ruitoque</li><li>Floridablanca, Santander</li><li><a href="#">Ver en Google Maps</a></li></ul></div>
+      <div><h4>Síguenos</h4>
+        <div class="social">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM12 2c-2.7 0-3 0-4.1.1C4.3 2.2 2.2 4.3 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.6 2.2 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.6-.1 5.7-2.2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.6-2.2-5.7-5.8-5.8C15 2 14.7 2 12 2z"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6.3c0-.8.2-1.3 1.4-1.3H17V2h-2.6C11.3 2 10 3.7 10 6.5V8H8v3h2v11h4V11h2.7l.3-3H14z"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 00-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 001 7.2 31 31 0 00.5 12a31 31 0 00.5 4.8 3 3 0 002.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 002.1-2.1 31 31 0 00.5-4.8 31 31 0 00-.5-4.8zM9.8 15V9l5.7 3-5.7 3z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="f-bottom"><span>© 2027 Parapente Colombia</span><span>Prototipo de diseño · contenido y precios de ejemplo</span></div>
+  </div>
+</footer>
+
+<a href="#" class="wa-float" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1l-.9 1.2c-.2.2-.3.2-.6.1a8 8 0 01-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 00-.8.4 3.4 3.4 0 00-1 2.5 5.9 5.9 0 001.2 3.1 13.4 13.4 0 005.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 002-1.4 2.5 2.5 0 00.2-1.4c-.1-.2-.3-.2-.6-.4zM12 2a10 10 0 00-8.6 15L2 22l5.1-1.3A10 10 0 1012 2z"/></svg></a>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
