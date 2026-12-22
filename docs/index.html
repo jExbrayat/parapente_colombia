@@ -199,6 +199,33 @@ footer{background:var(--ink);color:#d8dcdc;padding:80px 0 30px}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* Lisibilité du hero : panneau givré */
+.hero-panel{max-width:720px;padding:34px 38px;border-radius:24px;background:rgba(12,26,34,.38);-webkit-backdrop-filter:blur(14px) saturate(120%);backdrop-filter:blur(14px) saturate(120%);border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
+.hero h1,.hero p{text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.burger{background:none;border:0;cursor:pointer;padding:0}
+/* Mobile */
+@media(max-width:959px){
+  header.open .nav ul{display:flex;flex-direction:column;gap:0;position:absolute;top:70px;left:16px;right:16px;background:rgba(12,26,34,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:16px;padding:8px 0}
+  header.open .nav ul a{display:block;padding:13px 22px}
+}
+@media(max-width:600px){
+  body{font-size:16px}
+  section{padding:64px 0}
+  .wrap{width:calc(100% - 32px)}
+  .nav{padding:16px 0}
+  .hero{padding:96px 0 28px;align-items:flex-end}
+  .hero-panel{padding:24px 20px;border-radius:20px}
+  .hero h1{font-size:clamp(2.3rem,11vw,3rem)}
+  .hero p{font-size:1rem;margin:14px 0 22px}
+  .hero-actions .btn{flex:1 1 100%;justify-content:center}
+  .hero-meta{gap:14px;margin-top:26px;padding-top:18px;display:grid;grid-template-columns:repeat(3,1fr);font-size:.78rem;line-height:1.35}
+  .hero-meta strong{font-size:1.35rem}
+  .widget{padding:18px}
+  .w-sum .btn{width:100%;justify-content:center}
+  .place{left:12px;right:12px;bottom:12px}
+  .wa-float{width:50px;height:50px;right:14px;bottom:14px}
+}
 </style>
 </head>
 <body>
@@ -220,13 +247,13 @@ footer{background:var(--ink);color:#d8dcdc;padding:80px 0 30px}
     <div class="nav-right">
       <button type="button" class="lang" id="lang" aria-label="Cambiar idioma / Change language"><b data-l="es">ES</b> / <b data-l="en">EN</b></button>
       <a href="#reserva" class="btn btn-primary">Reservar</a>
-      <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+      <button type="button" class="burger" id="burger" aria-label="Menú"><i></i><i></i><i></i></button>
     </div>
   </div>
 </header>
 
 <section class="hero">
-  <div class="wrap">
+  <div class="wrap"><div class="hero-panel">
     <span class="eyebrow" style="color:#f3c9a8">Ruitoque · Bucaramanga · Santander</span>
     <h1>Vuela sobre <em>Santander</em></h1>
     <p>Vuelos en parapente biplaza con pilotos certificados, sobre la meseta de Ruitoque y el valle de Floridablanca. Sin experiencia previa.</p>
@@ -239,7 +266,7 @@ footer{background:var(--ink);color:#d8dcdc;padding:80px 0 30px}
       <div><strong>90 %</strong>de los días son volables</div>
       <div><strong>8</strong>regiones de vuelo en Colombia</div>
     </div>
-  </div>
+  </div></div>
 </section>
 
 <section id="vuelos">
@@ -472,6 +499,9 @@ footer{background:var(--ink);color:#d8dcdc;padding:80px 0 30px}
 <a href="https://wa.me/573204545467?text=Hola%20quiero%20volar%20en%20parapente%20con%20ustedes" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1l-.9 1.2c-.2.2-.3.2-.6.1a8 8 0 01-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 00-.8.4 3.4 3.4 0 00-1 2.5 5.9 5.9 0 001.2 3.1 13.4 13.4 0 005.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 002-1.4 2.5 2.5 0 00.2-1.4c-.1-.2-.3-.2-.6-.4zM12 2a10 10 0 00-8.6 15L2 22l5.1-1.3A10 10 0 1012 2z"/></svg></a>
 
 <script>
+document.getElementById('burger').addEventListener('click',()=>document.querySelector('header').classList.toggle('open'));
+document.querySelectorAll('.nav ul a').forEach(a=>a.addEventListener('click',()=>document.querySelector('header').classList.remove('open')));
+
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
