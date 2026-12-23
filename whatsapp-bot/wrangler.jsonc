@@ -1,0 +1,11 @@
+{
+  "name": "test-wa-bot",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    // Phone Number ID du numéro de test Meta (non secret)
+    "PHONE_ID": "1558221054034464"
+  }
+}

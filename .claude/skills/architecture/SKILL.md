@@ -41,8 +41,10 @@ Relue par un agent architecte, faits vérifiés dans les docs officielles le 202
 | Base | **D1** | Gratuite, incluse dans Cloudflare. Aucune mise en pause pour inactivité mentionnée dans la doc. |
 | Tâches différées | `waitUntil` + tables `events` / `outbox` + un cron de reprise | Pas besoin de Queues ni de Durable Objects à ce volume. |
 | Admin | Cloudflare Access (gratuit jusqu'à 50 utilisateurs) | Connexion par code reçu par email, aucun mot de passe à coder. |
-| Anti-spam | Turnstile sur le formulaire de réservation | Le jeton doit être validé côté serveur. |
+| Anti-spam | Turnstile sur le formulaire de réservation | Le jeton doit être validé côté serveur.|
 | Emails | Resend | Voir le skill `resend`. |
+-- Note du chef de projet : on reflechira a une solution anti-spam pour whatsapp egalement. Par ailleurs, peut-on se passer de Turnstile pour alleger la maintenance (en cas d'expiration de token par exemple), mais sans bloat notre codebase ? --
+
 
 **Le front est-il 100 % statique ?** Les pages, oui. Le calendrier est du JavaScript qui appelle `/api` pour lire les créneaux libres. Les prix affichés sont générés au build, mais le prix facturé est toujours relu en base par le serveur.
 

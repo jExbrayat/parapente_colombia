@@ -1,0 +1,4 @@
+# Copier en .dev.vars (ignoré par Git) et remplir
+HOOK_PATH=
+VERIFY_TOKEN=
+WA_TOKEN=
