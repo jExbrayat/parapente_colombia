@@ -1,0 +1,115 @@
+---
+import FaqList from '@/components/FaqList.astro';
+import FlightList from '@/components/FlightList.astro';
+import GiftBanner from '@/components/GiftBanner.astro';
+import InfoList from '@/components/InfoList.astro';
+import JsonLd from '@/components/JsonLd.astro';
+import OfferRates from '@/components/OfferRates.astro';
+import Photo from '@/components/Photo.astro';
+import Reviews from '@/components/Reviews.astro';
+import { featuredFaq } from '@/data/faq';
+import { offersOfKind } from '@/data/offers';
+import { photos } from '@/data/photos';
+import { getUi } from '@/i18n';
+import { bookingPath, localizedPath } from '@/i18n/routes';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { businessSchema } from '@/lib/structured-data';
+import type { ViewProps as Props } from './types';
+
+const { locale, routeId } = Astro.props;
+const ui = getUi(locale);
+const half = '(min-width: 56rem) 40vw, 100vw';
+---
+<BaseLayout locale={locale} routeId={routeId}>
+  <section class="hero on-dark">
+    <div class="hero__text">
+      <h1>{ui.home.title}</h1>
+      <p class="lead">{ui.home.intro}</p>
+      <div class="actions">
+        <a class="btn" href={bookingPath(locale)}>{ui.actions.bookFlight}</a>
+        <a class="btn btn--line" href={localizedPath('tandem', locale)}>{ui.actions.seeFlights}</a>
+      </div>
+    </div>
+    <div class="hero__media" style={`--focus-point:${photos.tricolorWing.focus}`}>
+      <Photo id="tricolorWing" locale={locale} sizes="(min-width: 56rem) 55vw, 100vw" priority />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>{ui.home.flightsTitle}</h2>
+        <p class="lead">{ui.home.flightsIntro}</p>
+      </div>
+      <FlightList locale={locale} />
+    </div>
+  </section>
+
+  <section class="section on-sky">
+    <div class="container split">
+      <figure class="split__media"><Photo id="schoolCity" locale={locale} sizes={half} /></figure>
+      <div class="stack">
+        <h2>{ui.home.schoolTitle}</h2>
+        <p class="lead">{ui.home.schoolText}</p>
+        <OfferRates offers={offersOfKind('course')} locale={locale} />
+        <a class="btn btn--dark" href={localizedPath('school', locale)}>{ui.actions.seeSchool}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split split--top">
+      <div class="section-head"><h2>{ui.home.whyTitle}</h2></div>
+      <InfoList items={ui.home.why} />
+    </div>
+  </section>
+
+  <section class="section section--flush">
+    <div class="container">
+      <dl class="facts">
+        {ui.home.facts.map(({ value, label }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--flush">
+    <div class="container">
+      <div class="section-head"><h2>{ui.home.galleryTitle}</h2></div>
+      <div class="gallery">
+        <Photo id="flightWave" locale={locale} sizes="(min-width: 56rem) 25vw, 50vw" />
+        <Photo id="flightForest" locale={locale} sizes="(min-width: 56rem) 25vw, 50vw" />
+        <div class="wide"><Photo id="skyOfWings" locale={locale} sizes="(min-width: 56rem) 45vw, 100vw" /></div>
+      </div>
+    </div>
+  </section>
+
+  <GiftBanner locale={locale} />
+
+  <section class="section">
+    <div class="container split split--reverse">
+      <figure class="split__media"><Photo id="paramotor" locale={locale} sizes={half} /></figure>
+      <div class="stack">
+        <h2>{ui.home.sitesTitle}</h2>
+        <p class="lead">{ui.home.sitesText}</p>
+        <OfferRates offers={offersOfKind('site')} locale={locale} />
+        <a class="btn btn--dark" href={localizedPath('sites', locale)}>{ui.actions.seeSites}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-sky">
+    <div class="container"><Reviews locale={locale} /></div>
+  </section>
+
+  <section class="section">
+    <div class="container split split--top">
+      <div class="section-head">
+        <h2>{ui.home.faqTitle}</h2>
+        <p class="lead">{ui.home.faqText}</p>
+        <a class="link" href={localizedPath('faq', locale)}>{ui.actions.seeFaq}</a>
+      </div>
+      <FaqList items={featuredFaq} locale={locale} />
+    </div>
+  </section>
+  <JsonLd data={businessSchema(new URL('/', Astro.site), new URL('/og-default.jpg', Astro.site).href)} />
+</BaseLayout>

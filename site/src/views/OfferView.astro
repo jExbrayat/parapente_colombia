@@ -1,0 +1,96 @@
+---
+/** Page d'une offre : vol, site ou cours. Le contenu vient de data/offers.ts. */
+import JsonLd from '@/components/JsonLd.astro';
+import OfferRates from '@/components/OfferRates.astro';
+import PageHero from '@/components/PageHero.astro';
+import Price from '@/components/Price.astro';
+import Requirements from '@/components/Requirements.astro';
+import WhatsAppLink from '@/components/WhatsAppLink.astro';
+import { site } from '@/config/site';
+import { getOffer, offersOfKind, type OfferKind } from '@/data/offers';
+import { photos } from '@/data/photos';
+import { getUi } from '@/i18n';
+import { bookingPath, localizedPath, type RouteId } from '@/i18n/routes';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { formatAmount } from '@/lib/format';
+import { offerSchema } from '@/lib/structured-data';
+import type { ViewProps as Props } from './types';
+
+const { locale, routeId } = Astro.props;
+const ui = getUi(locale);
+const offer = getOffer(routeId);
+const parents = {
+  tandem: { routeId: 'tandem', label: ui.nav.tandem },
+  site: { routeId: 'sites', label: ui.nav.sites },
+  course: { routeId: 'school', label: ui.nav.school },
+} satisfies Record<OfferKind, { routeId: RouteId; label: string }>;
+const others = offersOfKind(offer.kind).filter(({ route }) => route !== routeId);
+const isFlight = offer.kind !== 'course';
+const url = new URL(localizedPath(routeId, locale), Astro.site);
+const image = new URL(photos[offer.photo].src.src, Astro.site).href;
+---
+<BaseLayout locale={locale} routeId={routeId}>
+  <PageHero
+    locale={locale}
+    routeId={routeId}
+    title={offer.name[locale]}
+    intro={offer.summary[locale]}
+    photo={offer.photo}
+    parent={parents[offer.kind]}
+  />
+  <div class="container section">
+    <div class="offer">
+      <div class="offer__main">
+        <section class="prose">{offer.description[locale].map((paragraph) => <p>{paragraph}</p>)}</section>
+        <section>
+          <h2>{ui.offer.includes}</h2>
+          <ul class="includes">{offer.includes[locale].map((item) => <li>{item}</li>)}</ul>
+        </section>
+        {offer.priceList && (
+          <section>
+            <h2>{ui.offer.prices}</h2>
+            <ul class="rates">
+              {offer.priceList.map(({ label, cents }) => (
+                <li class="rate">
+                  <h3>{label[locale]}</h3>
+                  <span class="rate__price">{cents === null ? ui.offer.onRequest : formatAmount(cents, locale)}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {isFlight && <Requirements locale={locale} />}
+      </div>
+      <aside class="offer__buy">
+        <Price price={offer.price} locale={locale} />
+        <dl class="offer__specs">
+          <div><dt>{ui.offer.duration}</dt><dd>{offer.duration[locale]}</dd></div>
+          <div><dt>{ui.offer.place}</dt><dd>{offer.place[locale]}</dd></div>
+          {isFlight && <div><dt>{ui.offer.weight}</dt><dd>{site.weightKg.min}–{site.weightKg.max} kg</dd></div>}
+        </dl>
+        {offer.booking === 'online' ? (
+          <>
+            <a class="btn btn--block" href={bookingPath(locale, routeId)}>{ui.actions.book}</a>
+            <a class="link" href={`${localizedPath('gift', locale)}?offer=${routeId}`}>{ui.actions.giftFlight}</a>
+          </>
+        ) : (
+          <WhatsAppLink
+            locale={locale}
+            class="btn--block"
+            label={ui.actions.askWhatsapp}
+            message={`${ui.whatsapp.offer} ${offer.name[locale]}`}
+          />
+        )}
+      </aside>
+    </div>
+  </div>
+  {others.length > 0 && (
+    <section class="section on-sky">
+      <div class="container split split--top">
+        <div class="section-head"><h2>{ui.offer.others}</h2></div>
+        <OfferRates offers={others} locale={locale} />
+      </div>
+    </section>
+  )}
+  <JsonLd data={offerSchema(offer, locale, url, image)} />
+</BaseLayout>

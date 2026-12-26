@@ -1,0 +1,35 @@
+---
+import OfferRates from '@/components/OfferRates.astro';
+import PageHero from '@/components/PageHero.astro';
+import Photo from '@/components/Photo.astro';
+import WhatsAppLink from '@/components/WhatsAppLink.astro';
+import { offersOfKind } from '@/data/offers';
+import { getUi } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import type { ViewProps as Props } from './types';
+
+const { locale, routeId } = Astro.props;
+const ui = getUi(locale);
+---
+<BaseLayout locale={locale} routeId={routeId}>
+  <PageHero locale={locale} routeId={routeId} title={ui.school.title} intro={ui.school.intro} photo="schoolValley" />
+  <section class="section">
+    <div class="container split split--top">
+      <div class="section-head">
+        <h2>{ui.school.pathTitle}</h2>
+        <p class="lead">{ui.school.pathText}</p>
+      </div>
+      <OfferRates offers={offersOfKind('course')} locale={locale} />
+    </div>
+  </section>
+  <section class="section on-sky">
+    <div class="container split">
+      <figure class="split__media"><Photo id="schoolCity" locale={locale} sizes="(min-width: 56rem) 40vw, 100vw" /></figure>
+      <div class="stack">
+        <h2>{ui.school.englishTitle}</h2>
+        <p class="lead">{ui.school.englishText}</p>
+        <WhatsAppLink locale={locale} message={`${ui.whatsapp.offer} ${ui.school.title}`} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

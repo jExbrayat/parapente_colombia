@@ -1,0 +1,30 @@
+---
+import PageHero from '@/components/PageHero.astro';
+import Photo from '@/components/Photo.astro';
+import WhatsAppLink from '@/components/WhatsAppLink.astro';
+import { getUi } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import type { ViewProps as Props } from './types';
+
+const { locale, routeId } = Astro.props;
+const ui = getUi(locale);
+---
+<BaseLayout locale={locale} routeId={routeId}>
+  <PageHero locale={locale} routeId={routeId} title={ui.workshop.title} intro={ui.workshop.intro} photo="workshopWing" />
+  <section class="section">
+    <div class="container split">
+      <figure class="split__media"><Photo id="workshopSeam" locale={locale} sizes="(min-width: 56rem) 40vw, 100vw" /></figure>
+      <div class="stack">
+        <h2>{ui.workshop.servicesTitle}</h2>
+        <ul class="includes">{ui.workshop.services.map((service) => <li>{service}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+  <section class="section on-sky">
+    <div class="container stack">
+      <h2>{ui.workshop.priceTitle}</h2>
+      <p class="lead">{ui.workshop.priceText}</p>
+      <WhatsAppLink locale={locale} message={ui.whatsapp.workshop} />
+    </div>
+  </section>
+</BaseLayout>

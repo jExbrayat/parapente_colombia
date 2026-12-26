@@ -1,0 +1,16 @@
+---
+import GiftCardForm from '@/components/form/GiftCardForm.astro';
+import PageHero from '@/components/PageHero.astro';
+import { getUi } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import type { ViewProps as Props } from './types';
+
+const { locale, routeId } = Astro.props;
+const ui = getUi(locale);
+---
+<BaseLayout locale={locale} routeId={routeId}>
+  <PageHero locale={locale} routeId={routeId} title={ui.gift.title} crumb={ui.nav.gift} intro={ui.gift.intro} photo="flightWave" />
+  <section class="section">
+    <div class="container"><GiftCardForm locale={locale} /></div>
+  </section>
+</BaseLayout>

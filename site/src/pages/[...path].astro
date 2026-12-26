@@ -1,0 +1,26 @@
+---
+// Seule page HTML du site : une route par entrée du registre et par langue.
+import type { GetStaticPaths } from 'astro';
+import { LOCALES, type Locale } from '@/i18n/locales';
+import { localizedPath, routeIds, type RouteId } from '@/i18n/routes';
+import { assertReleasable } from '@/lib/release-guard';
+import { views } from '@/views';
+
+export const getStaticPaths = (() => {
+  assertReleasable();
+  return LOCALES.flatMap((locale) =>
+    routeIds.map((routeId) => ({
+      params: { path: localizedPath(routeId, locale).replace(/^\/|\/$/g, '') || undefined },
+      props: { locale, routeId },
+    })),
+  );
+}) satisfies GetStaticPaths;
+
+interface Props {
+  locale: Locale;
+  routeId: RouteId;
+}
+const { locale, routeId } = Astro.props;
+const View = views[routeId];
+---
+<View locale={locale} routeId={routeId} />
