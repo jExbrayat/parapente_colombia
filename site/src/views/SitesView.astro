@@ -1,0 +1,25 @@
+---
+import OfferRates from '@/components/OfferRates.astro';
+import PageHero from '@/components/PageHero.astro';
+import WhatsAppLink from '@/components/WhatsAppLink.astro';
+import { offersOfKind } from '@/data/offers';
+import { getUi } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import type { ViewProps as Props } from './types';
+
+const { locale, routeId } = Astro.props;
+const ui = getUi(locale);
+---
+<BaseLayout locale={locale} routeId={routeId}>
+  <PageHero locale={locale} routeId={routeId} title={ui.sites.title} intro={ui.sites.intro} photo="tricolorWing" />
+  <section class="section">
+    <div class="container"><OfferRates offers={offersOfKind('site')} locale={locale} /></div>
+  </section>
+  <section class="section on-sky">
+    <div class="container stack">
+      <h2>{ui.sites.otherTitle}</h2>
+      <p class="lead">{ui.sites.otherText}</p>
+      <WhatsAppLink locale={locale} />
+    </div>
+  </section>
+</BaseLayout>

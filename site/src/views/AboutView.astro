@@ -1,0 +1,33 @@
+---
+import InfoList from '@/components/InfoList.astro';
+import PageHero from '@/components/PageHero.astro';
+import { getUi } from '@/i18n';
+import { localizedPath } from '@/i18n/routes';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import type { ViewProps as Props } from './types';
+
+const { locale, routeId } = Astro.props;
+const ui = getUi(locale);
+const team = ui.about.team.map(({ name, role, text }) => ({ title: name, text: `${role}. ${text}` }));
+---
+<BaseLayout locale={locale} routeId={routeId}>
+  <PageHero locale={locale} routeId={routeId} title={ui.about.title} crumb={ui.nav.about} intro={ui.about.intro} photo="sunset" />
+  <section class="section">
+    <div class="container prose">{ui.about.paragraphs.map((paragraph) => <p class="lead">{paragraph}</p>)}</div>
+  </section>
+  <section class="section on-sky">
+    <div class="container split split--top">
+      <div class="section-head"><h2>{ui.about.teamTitle}</h2></div>
+      <InfoList items={team} />
+    </div>
+  </section>
+  <section class="section">
+    <div class="container split split--top">
+      <div class="section-head">
+        <h2>{ui.home.whyTitle}</h2>
+        <a class="link" href={localizedPath('tandem', locale)}>{ui.actions.seeFlights}</a>
+      </div>
+      <InfoList items={ui.home.why} />
+    </div>
+  </section>
+</BaseLayout>

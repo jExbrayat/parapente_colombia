@@ -1,0 +1,37 @@
+---
+/** 404 unique et bilingue : Cloudflare ne sert que le 404.html de la racine. */
+import '@fontsource-variable/fraunces/soft.css';
+import '@fontsource-variable/hanken-grotesk/index.css';
+import '@/styles/tokens.css';
+import '@/styles/global.css';
+import '@/styles/components.css';
+import { site } from '@/config/site';
+import { getUi } from '@/i18n';
+import { LOCALES } from '@/i18n/locales';
+import { localizedPath } from '@/i18n/routes';
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <title>404 · {site.name}</title>
+  </head>
+  <body>
+    <main class="container">
+      {LOCALES.map((locale, index) => {
+        const { notFound, nav } = getUi(locale);
+        const Heading = index === 0 ? 'h1' : 'h2';
+        return (
+          <section class="page-head stack" lang={locale}>
+            <Heading>{notFound.title}</Heading>
+            <p class="lead">{notFound.text}</p>
+            <a class="btn" href={localizedPath('home', locale)}>{nav.home}</a>
+          </section>
+        );
+      })}
+    </main>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+---
+import BookingForm from '@/components/form/BookingForm.astro';
+import FaqList from '@/components/FaqList.astro';
+import { API_MODE } from '@/config/api';
+import { featuredFaq } from '@/data/faq';
+import { getUi } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import type { ViewProps as Props } from './types';
+
+const { locale, routeId } = Astro.props;
+const ui = getUi(locale);
+---
+<BaseLayout locale={locale} routeId={routeId}>
+  <div class="container">
+    <div class="page-head">
+      <h1>{ui.book.title}</h1>
+      <p class="lead">{API_MODE === 'off' ? ui.book.introRequest : ui.book.introLive}</p>
+    </div>
+    <BookingForm locale={locale} />
+  </div>
+  <section class="section">
+    <div class="container split split--top">
+      <div class="section-head"><h2>{ui.book.helpTitle}</h2></div>
+      <FaqList items={featuredFaq} locale={locale} />
+    </div>
+  </section>
+</BaseLayout>

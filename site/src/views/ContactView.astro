@@ -1,0 +1,47 @@
+---
+import InfoList from '@/components/InfoList.astro';
+import JsonLd from '@/components/JsonLd.astro';
+import PageHero from '@/components/PageHero.astro';
+import Photo from '@/components/Photo.astro';
+import WhatsAppLink from '@/components/WhatsAppLink.astro';
+import { site } from '@/config/site';
+import { getUi } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { businessSchema } from '@/lib/structured-data';
+import type { ViewProps as Props } from './types';
+
+const { locale, routeId } = Astro.props;
+const ui = getUi(locale);
+const { street, city, region } = site.address;
+const directions = [
+  { title: ui.contact.carTitle, text: ui.contact.carText },
+  { title: ui.contact.busTitle, text: ui.contact.busText },
+  { title: ui.contact.lostTitle, text: ui.contact.lostText },
+];
+---
+<BaseLayout locale={locale} routeId={routeId}>
+  <PageHero locale={locale} routeId={routeId} title={ui.contact.title} crumb={ui.nav.contact} intro={ui.contact.intro} photo="shop">
+    <div class="actions"><WhatsAppLink locale={locale} /></div>
+  </PageHero>
+  <section class="section">
+    <div class="container">
+      <dl class="offer__specs">
+        <div><dt>{ui.contact.phone}</dt><dd><a href={`tel:${site.phone}`}>{site.phoneLabel}</a></dd></div>
+        <div><dt>{ui.contact.email}</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+        <div><dt>{ui.contact.address}</dt><dd>{street}, {city}, {region}</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="section on-sky">
+    <div class="container split">
+      <figure class="split__media"><Photo id="infoTent" locale={locale} sizes="(min-width: 56rem) 40vw, 100vw" /></figure>
+      <div class="stack">
+        <h2>{ui.contact.directionsTitle}</h2>
+        <p class="lead">{ui.contact.directionsIntro}</p>
+        <InfoList items={directions} />
+        <a class="btn btn--dark" href={site.mapsUrl}>{ui.actions.maps}</a>
+      </div>
+    </div>
+  </section>
+  <JsonLd data={businessSchema(new URL('/', Astro.site), new URL('/og-default.jpg', Astro.site).href)} />
+</BaseLayout>

@@ -1,0 +1,38 @@
+---
+import FlightList from '@/components/FlightList.astro';
+import GiftBanner from '@/components/GiftBanner.astro';
+import InfoList from '@/components/InfoList.astro';
+import PageHero from '@/components/PageHero.astro';
+import Requirements from '@/components/Requirements.astro';
+import { getUi } from '@/i18n';
+import { bookingPath } from '@/i18n/routes';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import type { ViewProps as Props } from './types';
+
+const { locale, routeId } = Astro.props;
+const ui = getUi(locale);
+---
+<BaseLayout locale={locale} routeId={routeId}>
+  <PageHero locale={locale} routeId={routeId} title={ui.tandem.title} intro={ui.tandem.intro} photo="flightOverPark">
+    <div class="actions"><a class="btn" href={bookingPath(locale)}>{ui.actions.bookFlight}</a></div>
+  </PageHero>
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>{ui.home.flightsTitle}</h2>
+        <p class="lead">{ui.home.flightsIntro}</p>
+      </div>
+      <FlightList locale={locale} />
+    </div>
+  </section>
+  <section class="section on-sky">
+    <div class="container split split--top">
+      <div class="section-head"><h2>{ui.tandem.howTitle}</h2></div>
+      <InfoList items={ui.tandem.steps} />
+    </div>
+  </section>
+  <section class="section">
+    <div class="container"><div class="offer__main"><Requirements locale={locale} /></div></div>
+  </section>
+  <GiftBanner locale={locale} />
+</BaseLayout>

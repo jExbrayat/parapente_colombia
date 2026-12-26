@@ -1,0 +1,31 @@
+---
+import FaqList from '@/components/FaqList.astro';
+import JsonLd from '@/components/JsonLd.astro';
+import WhatsAppLink from '@/components/WhatsAppLink.astro';
+import { faqSections } from '@/data/faq';
+import { getUi } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { faqSchema } from '@/lib/structured-data';
+import type { ViewProps as Props } from './types';
+
+const { locale, routeId } = Astro.props;
+const ui = getUi(locale);
+---
+<BaseLayout locale={locale} routeId={routeId}>
+  <div class="container">
+    <div class="page-head">
+      <h1>{ui.faq.title}</h1>
+      <p class="lead">{ui.faq.intro}</p>
+      <div class="actions"><WhatsAppLink locale={locale} /></div>
+    </div>
+  </div>
+  {faqSections.map(({ id, title, items }) => (
+    <section class="section section--flush" id={id[locale]}>
+      <div class="container split split--top">
+        <div class="section-head"><h2>{title[locale]}</h2></div>
+        <FaqList items={items} locale={locale} />
+      </div>
+    </section>
+  ))}
+  <JsonLd data={faqSchema(locale)} />
+</BaseLayout>
