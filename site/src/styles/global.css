@@ -1,0 +1,299 @@
+/* Reset, base typography, layout, accessibility. Load after tokens.css. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-height) + 1rem);
+}
+
+body {
+  min-height: 100svh;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: var(--text);
+  background: var(--bg);
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+ul[class],
+ol[class] {
+  padding: 0;
+  list-style: none;
+}
+
+fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---- Typography ---- */
+
+/* SOFT rounds the serifs: the link with the rounded lettering of the logo. */
+h1,
+h2,
+h3,
+.display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variation-settings: "SOFT" 100;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--title-xl);
+}
+
+h2 {
+  font-size: var(--title-lg);
+}
+
+h3 {
+  font-size: var(--title-sm);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.lead {
+  max-width: 54ch;
+  font-size: var(--text-lg);
+  color: var(--text-soft);
+}
+
+.small {
+  font-size: var(--text-sm);
+  color: var(--text-soft);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Long text: terms, privacy. */
+.prose {
+  max-width: var(--measure);
+}
+
+.prose > * + * {
+  margin-top: var(--space-4);
+}
+
+.prose > * + h2 {
+  margin-top: var(--space-7);
+}
+
+.prose > * + h3 {
+  margin-top: var(--space-6);
+}
+
+.prose h2 {
+  font-size: var(--title-md);
+}
+
+.prose li + li {
+  margin-top: var(--space-2);
+}
+
+/* ---- Layout ---- */
+
+.container {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--space-section);
+}
+
+/* Two consecutive sections with the same background. */
+.section--flush {
+  padding-top: 0;
+}
+
+.section-head {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 46rem;
+  margin-bottom: clamp(2rem, 1.4rem + 2.4vw, 3.5rem);
+}
+
+.split > .section-head {
+  margin-bottom: 0;
+}
+
+.stack {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-5);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* Lists keep the full width inside a stack. */
+.stack > .rates {
+  width: 100%;
+}
+
+/* Text beside a photo. DOM order is the mobile order. */
+.split {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.split__media img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.split__media figcaption {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--text-soft);
+}
+
+@media (max-width: 55.99rem) {
+  /* Full-bleed photos on phones: wider picture, no frame. */
+  .split__media {
+    margin-inline: calc(-1 * var(--gutter));
+  }
+
+  .split__media figcaption {
+    margin-inline: var(--gutter);
+  }
+
+  .split__media img {
+    aspect-ratio: 1;
+  }
+}
+
+@media (min-width: 56rem) {
+  .split {
+    grid-template-columns: 5fr 6fr;
+    gap: clamp(3rem, 6vw, 6rem);
+    align-items: center;
+  }
+
+  .split--reverse {
+    grid-template-columns: 6fr 5fr;
+  }
+
+  .split--reverse .split__media {
+    order: 2;
+  }
+
+  .split--top {
+    align-items: start;
+  }
+}
+
+/* ---- Accessibility ---- */
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: var(--gutter);
+  z-index: calc(var(--z-header) + 1);
+  padding: var(--space-3) var(--space-4);
+  color: var(--white);
+  background: var(--blue-night);
+  transform: translateY(-110%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
