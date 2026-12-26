@@ -1,0 +1,30 @@
+---
+import { PUBLIC_SITE_ENV } from 'astro:env/client';
+import { site } from '@/config/site';
+import { seo } from '@/data/seo';
+import { DEFAULT_LOCALE, LOCALES, localeMeta, type Locale } from '@/i18n/locales';
+import { localizedPath, type RouteId } from '@/i18n/routes';
+
+interface Props {
+  locale: Locale;
+  routeId: RouteId;
+}
+const { locale, routeId } = Astro.props;
+const { title, description } = seo[routeId][locale];
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const canonical = absolute(localizedPath(routeId, locale));
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{LOCALES.map((lang) => <link rel="alternate" hreflang={lang} href={absolute(localizedPath(routeId, lang))} />)}
+<link rel="alternate" hreflang="x-default" href={absolute(localizedPath(routeId, DEFAULT_LOCALE))} />
+{PUBLIC_SITE_ENV !== 'production' && <meta name="robots" content="noindex" />}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content={localeMeta[locale].og} />
+<meta property="og:image" content={absolute('/og-default.jpg')} />
+<meta name="twitter:card" content="summary_large_image" />
