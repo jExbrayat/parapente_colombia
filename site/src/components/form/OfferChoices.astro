@@ -1,0 +1,31 @@
+---
+import { getUi } from '@/i18n';
+import { onlineOffers } from '@/data/offers';
+import type { Locale } from '@/i18n/locales';
+import { formatAmount } from '@/lib/format';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const ui = getUi(locale);
+---
+<fieldset class="step">
+  <legend>{ui.form.offer}</legend>
+  <div class="choices">
+    {onlineOffers.map(({ route, name, duration, price }, index) => (
+      <label class="choice">
+        <input
+          type="radio"
+          name="offer"
+          value={route}
+          checked={index === 0}
+          data-label={name[locale]}
+          data-cents={price.cents}
+        />
+        <span class="choice__name">{name[locale]}<small>{duration[locale]}</small></span>
+        <span class="num">{formatAmount(price.cents, locale)}</span>
+      </label>
+    ))}
+  </div>
+</fieldset>

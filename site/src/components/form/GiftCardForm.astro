@@ -1,0 +1,46 @@
+---
+import { API_MODE } from '@/config/api';
+import { getUi } from '@/i18n';
+import type { Locale } from '@/i18n/locales';
+import FormShell from './FormShell.astro';
+import LiveContactFields from './LiveContactFields.astro';
+import OfferChoices from './OfferChoices.astro';
+import OrderSummary from './OrderSummary.astro';
+import SeatsField from './SeatsField.astro';
+import TextField from './TextField.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const { form } = getUi(locale);
+---
+<FormShell locale={locale} kind="gift">
+  <div class="booking__steps">
+    <OfferChoices locale={locale} />
+    <SeatsField locale={locale} />
+    <fieldset class="step">
+      <legend>{form.giftDetails}</legend>
+      <div class="form">
+        <TextField name="recipient" label={form.recipient} autocomplete="off" required />
+        <TextField name="message" label={form.message} maxlength={300} multiline />
+      </div>
+    </fieldset>
+    <fieldset class="step">
+      <legend>{form.details}</legend>
+      <div class="form">
+        <TextField name="name" label={form.name} autocomplete="name" required />
+        {API_MODE !== 'off' && <LiveContactFields locale={locale} />}
+      </div>
+    </fieldset>
+  </div>
+  <OrderSummary
+    locale={locale}
+    title={form.giftSummary}
+    notice={form.giftNotice}
+    submitLabel={form.submitGiftLive}
+  />
+</FormShell>
+<script>
+  import '@/scripts/gift-card-form';
+</script>

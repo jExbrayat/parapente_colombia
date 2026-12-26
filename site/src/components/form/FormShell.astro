@@ -1,0 +1,22 @@
+---
+/** Enveloppe commune : textes pour le script, repli sans JavaScript, écran de résultat. */
+import WhatsAppLink from '@/components/WhatsAppLink.astro';
+import { API_MODE } from '@/config/api';
+import { getUi } from '@/i18n';
+import type { Locale } from '@/i18n/locales';
+
+interface Props {
+  locale: Locale;
+  kind: 'booking' | 'gift';
+}
+const { locale, kind } = Astro.props;
+const ui = getUi(locale);
+---
+{API_MODE === 'mock' && <p class="message">MOCK · datos ficticios, solo en desarrollo</p>}
+<noscript>
+  <div class="message stack"><p>{ui.form.noscript}</p><WhatsAppLink locale={locale} /></div>
+</noscript>
+<div class="message message--success" data-result tabindex="-1" hidden></div>
+<form class="booking" data-form={kind} data-locale={locale} data-messages={JSON.stringify(ui.formMessages)} novalidate>
+  <slot />
+</form>

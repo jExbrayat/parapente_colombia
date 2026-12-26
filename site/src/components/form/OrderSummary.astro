@@ -1,0 +1,36 @@
+---
+/** Récapitulatif, message d'erreur et bouton d'envoi, communs aux deux formulaires. */
+import WhatsAppLink from '@/components/WhatsAppLink.astro';
+import { API_MODE } from '@/config/api';
+import { getUi } from '@/i18n';
+import type { Locale } from '@/i18n/locales';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  notice: string;
+  submitLabel: string;
+  withDate?: boolean;
+}
+const { locale, title, notice, submitLabel, withDate = false } = Astro.props;
+const ui = getUi(locale);
+const live = API_MODE !== 'off';
+---
+<aside class="summary">
+  <h2>{title}</h2>
+  <dl class="summary__lines">
+    <div><dt>{ui.form.offer}</dt><dd data-summary="offer">–</dd></div>
+    {withDate && <div><dt>{ui.form.date}</dt><dd data-summary="date">–</dd></div>}
+    <div><dt>{ui.form.seats}</dt><dd data-summary="seats">1</dd></div>
+  </dl>
+  <p class="summary__total"><span>{ui.form.total}</span><span class="price" data-summary="total">–</span></p>
+  <div class="message message--error" role="alert" data-alert hidden>
+    <p data-alert-text></p>
+    <WhatsAppLink locale={locale} class="btn--small" />
+  </div>
+  <button class="btn btn--block" type="submit" disabled>
+    <span data-mode="request" hidden={live}>{ui.form.submitWhatsapp}</span>
+    {live && <span data-mode="live">{submitLabel}</span>}
+  </button>
+  <p class="small" data-mode="request" hidden={live}>{notice}</p>
+</aside>

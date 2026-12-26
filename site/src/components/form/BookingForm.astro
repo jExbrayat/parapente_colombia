@@ -1,0 +1,81 @@
+---
+import { API_MODE } from '@/config/api';
+import { getUi } from '@/i18n';
+import type { Locale } from '@/i18n/locales';
+import { localizedPath } from '@/i18n/routes';
+import CheckField from './CheckField.astro';
+import FormShell from './FormShell.astro';
+import LiveContactFields from './LiveContactFields.astro';
+import OfferChoices from './OfferChoices.astro';
+import OrderSummary from './OrderSummary.astro';
+import SeatsField from './SeatsField.astro';
+import TextField from './TextField.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const { form, formMessages } = getUi(locale);
+const live = API_MODE !== 'off';
+---
+<FormShell locale={locale} kind="booking">
+  <div class="booking__steps">
+    <OfferChoices locale={locale} />
+    <SeatsField locale={locale} />
+
+    <fieldset class="step" data-mode="request" hidden={live} disabled={live}>
+      <legend>{form.date}</legend>
+      <TextField name="date" type="date" label={form.chooseDay} required />
+    </fieldset>
+
+    {live && (
+      <fieldset class="step" data-mode="live">
+        <legend>{form.chooseDay}</legend>
+        <div class="calendar">
+          <div class="calendar__head">
+            <span class="calendar__month" aria-live="polite" data-month></span>
+            <div class="calendar__nav">
+              <button type="button" data-month-step="-1" aria-label={form.previousMonth}>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 3L5 8l5 5"></path></svg>
+              </button>
+              <button type="button" data-month-step="1" aria-label={form.nextMonth}>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3l5 5-5 5"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div class="calendar__grid" data-days></div>
+          <p class="calendar__legend"><span class="few">{formMessages.few}</span><span>{form.noFlights}</span></p>
+        </div>
+        <p class="field__hint" role="status" data-calendar-status></p>
+        <div data-times hidden>
+          <p class="step__title" id="times-label">{form.chooseTime}</p>
+          <div class="slots" role="radiogroup" aria-labelledby="times-label" data-slots></div>
+        </div>
+      </fieldset>
+    )}
+
+    <fieldset class="step">
+      <legend>{form.details}</legend>
+      <div class="form">
+        <TextField name="name" label={form.name} autocomplete="name" required />
+        {live && (
+          <LiveContactFields locale={locale}>
+            <CheckField name="requirements">
+              {form.requirements}{' '}<a href={localizedPath('tandem', locale)} target="_blank">{form.requirementsLink}</a>
+            </CheckField>
+          </LiveContactFields>
+        )}
+      </div>
+    </fieldset>
+  </div>
+  <OrderSummary
+    locale={locale}
+    title={form.summary}
+    notice={form.requestNotice}
+    submitLabel={form.submitLive}
+    withDate
+  />
+</FormShell>
+<script>
+  import '@/scripts/booking-form';
+</script>
