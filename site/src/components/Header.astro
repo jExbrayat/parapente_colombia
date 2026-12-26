@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import logo from '@/assets/images/logo-parapente-colombia-letras.png';
+import { site } from '@/config/site';
+import { getUi } from '@/i18n';
+import { LOCALES, localeMeta, type Locale } from '@/i18n/locales';
+import { bookingPath, localizedPath, type RouteId } from '@/i18n/routes';
+
+interface Props {
+  locale: Locale;
+  routeId: RouteId;
+}
+const { locale, routeId } = Astro.props;
+const ui = getUi(locale);
+const current = localizedPath(routeId, locale);
+const items = (['tandem', 'school', 'sites', 'gift', 'faq', 'contact'] as const).map((id) => {
+  const href = localizedPath(id, locale);
+  const state = href === current ? 'page' : current.startsWith(href) ? 'true' : undefined;
+  return { href, label: ui.nav[id], state } as const;
+});
+---
+<header class="site-header">
+  <div class="container site-header__bar">
+    <a class="site-header__logo" href={localizedPath('home', locale)}>
+      <Image src={logo} alt={`${site.name}, ${ui.nav.home}`} width={120} densities={[1, 2]} loading="eager" />
+    </a>
+    {routeId !== 'book' && <a class="btn btn--small site-header__cta" href={bookingPath(locale)}>{ui.actions.book}</a>}
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label={ui.nav.menu}><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label={ui.nav.label}>
+      <ul class="site-nav__list">
+        {items.map(({ href, label, state }) => <li><a href={href} aria-current={state}>{label}</a></li>)}
+      </ul>
+      <div class="lang" role="group" aria-label={ui.nav.language}>
+        {LOCALES.map((lang) => (
+          <a
+            href={localizedPath(routeId, lang)}
+            lang={lang}
+            hreflang={lang}
+            aria-label={localeMeta[lang].name}
+            aria-current={lang === locale ? 'true' : undefined}
+          >{localeMeta[lang].short}</a>
+        ))}
+      </div>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import logo from '@/assets/images/logo-parapente-colombia.png';
+import { site } from '@/config/site';
+import { getUi } from '@/i18n';
+import type { Locale } from '@/i18n/locales';
+import { bookingPath, localizedPath } from '@/i18n/routes';
+import WhatsAppLink from './WhatsAppLink.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const ui = getUi(locale);
+const explore = ['tandem', 'school', 'sites', 'workshop', 'about', 'contact'] as const;
+---
+<footer class="site-footer on-dark">
+  <div class="container">
+    <div class="site-footer__cta">
+      <h2>{ui.footer.claim}</h2>
+      <div class="actions">
+        <a class="btn" href={bookingPath(locale)}>{ui.actions.bookFlight}</a>
+        <WhatsAppLink locale={locale} />
+      </div>
+    </div>
+    <div class="site-footer__grid">
+      <a class="site-footer__logo" href={localizedPath('home', locale)}>
+        <Image src={logo} alt={`${site.name}, ${ui.nav.home}`} width={121} densities={[1, 2]} />
+      </a>
+      <div>
+        <h3>{ui.footer.explore}</h3>
+        <ul class="links">
+          {explore.map((id) => <li><a href={localizedPath(id, locale)}>{ui.nav[id]}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h3>{ui.footer.contact}</h3>
+        <ul class="links">
+          <li><a href={`tel:${site.phone}`}>{site.phoneLabel}</a></li>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li>{site.address.street}, {site.address.city}, {site.address.region}</li>
+          <li><a href={site.mapsUrl}>{ui.actions.maps}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>{ui.footer.follow}</h3>
+        <ul class="links">
+          {Object.entries(site.social).map(([name, url]) => <li><a href={url}>{name}</a></li>)}
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer__legal">
+      <span>© {new Date().getFullYear()} {site.name}</span>
+      <a href={localizedPath('faq', locale)}>{ui.nav.faq}</a>
+      <span>{ui.footer.everyDay}</span>
+    </div>
+  </div>
+</footer>
