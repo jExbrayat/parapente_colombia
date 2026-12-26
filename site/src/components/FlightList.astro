@@ -1,0 +1,36 @@
+---
+/** Vols tandem réservables, avec photo. */
+import { getUi } from '@/i18n';
+import { offersOfKind } from '@/data/offers';
+import type { Locale } from '@/i18n/locales';
+import { bookingPath, localizedPath } from '@/i18n/routes';
+import Photo from './Photo.astro';
+import Price from './Price.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const ui = getUi(locale);
+const flights = offersOfKind('tandem');
+---
+<ul class:list={['flights', flights.length === 1 && 'flights--single']}>
+  {flights.map((flight) => (
+    <li class="flight">
+      <div class="flight__photo">
+        <Photo id={flight.photo} locale={locale} sizes="(min-width: 48rem) 30vw, 40vw" />
+      </div>
+      <div class="flight__body">
+        <p class="flight__time">{flight.duration[locale]}</p>
+        <h3><a href={localizedPath(flight.route, locale)}>{flight.name[locale]}</a></h3>
+        <p>{flight.summary[locale]}</p>
+        <Price price={flight.price} locale={locale} />
+        <a
+          class="btn btn--small"
+          href={bookingPath(locale, flight.route)}
+          aria-label={`${ui.actions.book}: ${flight.name[locale]}`}
+        >{ui.actions.book}</a>
+      </div>
+    </li>
+  ))}
+</ul>

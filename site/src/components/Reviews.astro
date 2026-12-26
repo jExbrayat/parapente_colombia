@@ -1,0 +1,28 @@
+---
+/** Avis réels s'il y en a dans data/reviews.ts, sinon renvoi vers la fiche Google. */
+import { getUi } from '@/i18n';
+import { site } from '@/config/site';
+import { reviews } from '@/data/reviews';
+import type { Locale } from '@/i18n/locales';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const ui = getUi(locale);
+---
+<div class="section-head">
+  <h2>{ui.home.reviewsTitle}</h2>
+  <p class="lead">{ui.home.reviewsText}</p>
+</div>
+{reviews.length > 0 && (
+  <div class="reviews">
+    {reviews.map(({ author, text, lang, source }) => (
+      <figure class="review">
+        <blockquote lang={lang}>{text}</blockquote>
+        <figcaption><strong>{author}</strong>, {source}</figcaption>
+      </figure>
+    ))}
+  </div>
+)}
+<a class="btn btn--line" href={site.mapsUrl}>{ui.actions.reviews}</a>

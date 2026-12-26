@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import { photos, type PhotoData, type PhotoId } from '@/data/photos';
+import type { Locale } from '@/i18n/locales';
+
+interface Props {
+  id: PhotoId;
+  locale: Locale;
+  /** Largeur affichée, au format de l'attribut `sizes`. */
+  sizes: string;
+  /** Première image visible de la page : chargée en priorité. */
+  priority?: boolean;
+  /** Le texte voisin décrit déjà la photo. */
+  decorative?: boolean;
+}
+const { id, locale, sizes, priority = false, decorative = false } = Astro.props;
+const { src, alt }: PhotoData = photos[id];
+const widths = [320, 480, 720, 960, 1440, 1920].filter((width) => width <= src.width);
+---
+<Image
+  src={src}
+  alt={decorative ? '' : alt[locale]}
+  widths={widths}
+  sizes={sizes}
+  loading={priority ? 'eager' : 'lazy'}
+  fetchpriority={priority ? 'high' : undefined}
+/>

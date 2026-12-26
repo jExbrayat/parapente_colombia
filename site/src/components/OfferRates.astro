@@ -1,0 +1,24 @@
+---
+/** Offres en liste à filets : cours, autres sites. */
+import { getUi } from '@/i18n';
+import type { Offer } from '@/data/offers';
+import type { Locale } from '@/i18n/locales';
+import { localizedPath } from '@/i18n/routes';
+import { formatAmount } from '@/lib/format';
+
+interface Props {
+  offers: readonly Offer[];
+  locale: Locale;
+}
+const { offers, locale } = Astro.props;
+const ui = getUi(locale);
+---
+<ul class="rates">
+  {offers.map(({ route, name, summary, price }) => (
+    <li class="rate">
+      <h3><a href={localizedPath(route, locale)}>{name[locale]}</a></h3>
+      <span class="rate__price">{price.from && `${ui.offer.from} `}{formatAmount(price.cents, locale)}</span>
+      <p>{summary[locale]}</p>
+    </li>
+  ))}
+</ul>

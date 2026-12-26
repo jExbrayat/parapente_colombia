@@ -1,0 +1,9 @@
+---
+/** Liste titre + texte, sur les mêmes filets que les tarifs. */
+interface Props {
+  items: readonly { title: string; text: string }[];
+}
+---
+<ul class="rates">
+  {Astro.props.items.map(({ title, text }) => <li class="rate"><h3>{title}</h3><p>{text}</p></li>)}
+</ul>
