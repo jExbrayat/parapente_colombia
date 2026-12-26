@@ -1,0 +1,18 @@
+---
+import { getUi } from '@/i18n';
+import type { Locale } from '@/i18n/locales';
+import { buildWhatsAppUrl } from '@/lib/whatsapp';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+
+interface Props {
+  locale: Locale;
+  /** Message prérempli. */
+  message?: string;
+  label?: string;
+  class?: string;
+}
+const { locale, class: className } = Astro.props;
+const ui = getUi(locale);
+const { message = ui.whatsapp.hello, label = ui.actions.whatsapp } = Astro.props;
+---
+<a class:list={['btn btn--whatsapp', className]} href={buildWhatsAppUrl(message)}><WhatsAppIcon />{label}</a>

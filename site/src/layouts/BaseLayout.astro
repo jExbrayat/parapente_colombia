@@ -1,0 +1,42 @@
+---
+import '@fontsource-variable/fraunces/soft.css';
+import '@fontsource-variable/hanken-grotesk/index.css';
+import '@/styles/tokens.css';
+import '@/styles/global.css';
+import '@/styles/components.css';
+import Footer from '@/components/Footer.astro';
+import Header from '@/components/Header.astro';
+import Seo from '@/components/Seo.astro';
+import WhatsAppIcon from '@/components/WhatsAppIcon.astro';
+import { getUi } from '@/i18n';
+import type { Locale } from '@/i18n/locales';
+import type { RouteId } from '@/i18n/routes';
+import { buildWhatsAppUrl } from '@/lib/whatsapp';
+
+interface Props {
+  locale: Locale;
+  routeId: RouteId;
+}
+const { locale, routeId } = Astro.props;
+const ui = getUi(locale);
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <Seo locale={locale} routeId={routeId} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{ui.nav.skip}</a>
+    <Header locale={locale} routeId={routeId} />
+    <main id="main"><slot /></main>
+    <Footer locale={locale} />
+    <a class="whatsapp-float" href={buildWhatsAppUrl(ui.whatsapp.hello)} aria-label={ui.actions.whatsapp}><WhatsAppIcon /></a>
+    <script>
+      import '@/scripts/site';
+    </script>
+  </body>
+</html>
