@@ -12,10 +12,15 @@ export const site = {
     country: 'CO',
   },
   mapsUrl: 'https://maps.google.com/?cid=11655906378642440595',
-  social: {
-    Instagram: 'https://www.instagram.com/parapente_colombia/',
-    Facebook: 'https://www.facebook.com/parapenteencolombia/',
-    YouTube: 'https://www.youtube.com/channel/UC5TFiF76AeG8zMmo0ksM4fw',
+  social: [
+    { icon: 'instagram', label: '@parapente_colombia', url: 'https://www.instagram.com/parapente_colombia/' },
+    { icon: 'facebook', label: 'Facebook', url: 'https://www.facebook.com/parapenteencolombia' },
+    { icon: 'youtube', label: 'YouTube', url: 'https://www.youtube.com/channel/UC5TFiF76AeG8zMmo0ksM4fw' },
+  ],
+  /** Comptes personnels de la fondatrice. */
+  founder: {
+    instagram: { label: '@nathaliapinzongomez', url: 'https://www.instagram.com/nathaliapinzongomez/' },
+    website: 'https://nathaliapinzon.blogspot.com/',
   },
   weightKg: { min: 25, max: 120 },
 } as const;

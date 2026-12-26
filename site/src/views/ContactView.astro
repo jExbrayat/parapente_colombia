@@ -1,4 +1,5 @@
 ---
+import IconLink from '@/components/IconLink.astro';
 import InfoList from '@/components/InfoList.astro';
 import JsonLd from '@/components/JsonLd.astro';
 import PageHero from '@/components/PageHero.astro';
@@ -26,10 +27,19 @@ const directions = [
   <section class="section">
     <div class="container">
       <dl class="offer__specs">
-        <div><dt>{ui.contact.phone}</dt><dd><a href={`tel:${site.phone}`}>{site.phoneLabel}</a></dd></div>
-        <div><dt>{ui.contact.email}</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+        <div><dt>{ui.contact.phone}</dt><dd><IconLink icon="phone" href={`tel:${site.phone}`} label={site.phoneLabel} /></dd></div>
+        <div><dt>{ui.contact.email}</dt><dd><IconLink icon="email" href={`mailto:${site.email}`} label={site.email} /></dd></div>
         <div><dt>{ui.contact.address}</dt><dd>{street}, {city}, {region}</dd></div>
       </dl>
+    </div>
+  </section>
+  <section class="section section--flush">
+    <div class="container stack">
+      <h2>{ui.contact.social}</h2>
+      <div class="actions">
+        {site.social.map(({ icon, label, url }) => <IconLink icon={icon} href={url} label={label} />)}
+        <IconLink icon="instagram" href={site.founder.instagram.url} label={site.founder.instagram.label} />
+      </div>
     </div>
   </section>
   <section class="section on-sky">
