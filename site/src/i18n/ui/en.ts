@@ -148,10 +148,12 @@ export const en: UiDictionary = {
       'Our pilots have over 10 years of experience and are certified by the Colombian Air Sports Federation.',
     ],
     teamTitle: 'The team',
+    founderTitle: 'Follow Nathalia',
+    founderWebsite: 'Her personal website',
     team: [
       {
         name: 'Nathalia Pinzón',
-        role: 'Owner, pilot and professional instructor',
+        role: 'Founder, pilot and professional instructor',
         text: 'National champion in accuracy paragliding, and world team bronze medalist with the Colombian national team in Serbia in 2019.',
       },
       {
