@@ -1,0 +1,101 @@
+/* Parapente Colombia: design tokens.
+   Colours come from the agency: tricolour wing and uniform (yellow, blue, red),
+   logo sky. The deep Andean blue comes from the validated mock-up. */
+:root {
+  /* Brand */
+  --yellow: #ffcb1f;
+  --yellow-strong: #f0b800; /* hover, halftone on yellow */
+  --red: #cf2a1e; /* the sail in the logo: marks, never large areas */
+  --blue: #1a5f92; /* links, selected states */
+  --blue-deep: #103a57; /* dark surfaces */
+  --blue-night: #0a2739; /* footer */
+  --sky: #e6f0f5; /* light surfaces */
+  --sky-strong: #c4dbe7;
+
+  /* Neutrals */
+  --white: #fff;
+  --ink: #14232e;
+  --ink-soft: #4a5a66; /* secondary text, 6.5:1 or more on white and sky */
+  --line: #d0dbe2; /* decorative hairlines */
+  --line-strong: #6f818d; /* control borders, 3:1 or more */
+
+  /* Roles: use these in components */
+  --bg: var(--white);
+  --text: var(--ink);
+  --text-soft: var(--ink-soft);
+  --rule: var(--line);
+  --link: var(--blue);
+  --focus: var(--blue);
+  --success: #226339;
+  --success-bg: #e4f1e7;
+  --error: #b01b1b;
+  --error-bg: #fcebe9;
+  --notice-bg: #fff3cc;
+
+  /* Third-party brand */
+  --whatsapp: #25d366;
+  --whatsapp-ink: #06291a;
+
+  /* Type */
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-body: "Hanken Grotesk Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --title-sm: 1.375rem;
+  --title-md: clamp(1.625rem, 1.45rem + 0.8vw, 2.125rem);
+  --title-lg: clamp(2rem, 1.6rem + 1.9vw, 3.25rem);
+  --title-xl: clamp(2.625rem, 1.75rem + 3.7vw, 5rem);
+  --leading-tight: 1.06;
+  --leading-body: 1.6;
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-section: clamp(4rem, 2.6rem + 6vw, 7.5rem);
+
+  /* Layout */
+  --gutter: clamp(1.25rem, 0.6rem + 2.8vw, 3rem);
+  --container: 76rem;
+  --measure: 62ch;
+  --header-height: 4.5rem;
+
+  /* Shape: photos have square corners, controls are barely softened */
+  --radius: 4px;
+  --tap: 2.75rem; /* 44 px */
+  --shadow-float: 0 6px 20px rgb(10 39 57 / 0.22);
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --fast: 160ms;
+
+  /* Layers */
+  --z-header: 30;
+  --z-bar: 20;
+  --z-float: 10;
+}
+
+/* Dark surfaces: put .on-dark on the section, children follow. */
+.on-dark {
+  --bg: var(--blue-deep);
+  --text: #fff;
+  --text-soft: #c9dae4;
+  --rule: rgb(255 255 255 / 0.24);
+  --link: #fff;
+  --focus: var(--yellow);
+  color: var(--text);
+  background-color: var(--bg);
+}
+
+.on-sky {
+  --bg: var(--sky);
+  --rule: #b9cedb;
+  background-color: var(--bg);
+}
