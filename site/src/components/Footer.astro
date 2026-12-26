@@ -48,6 +48,7 @@ const explore = ['tandem', 'school', 'sites', 'workshop', 'about', 'contact'] as
         <ul class="links">
           {site.social.map(({ icon, label, url }) => <li><IconLink icon={icon} href={url} label={label} /></li>)}
           <li><IconLink icon="instagram" href={site.founder.instagram.url} label={site.founder.instagram.label} /></li>
+          <li><IconLink icon="website" href={site.founder.website} label={site.founder.name} /></li>
         </ul>
       </div>
     </div>

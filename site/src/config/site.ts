@@ -19,6 +19,7 @@ export const site = {
   ],
   /** Comptes personnels de la fondatrice. */
   founder: {
+    name: 'Nathalia Pinzón',
     instagram: { label: '@nathaliapinzongomez', url: 'https://www.instagram.com/nathaliapinzongomez/' },
     website: 'https://nathaliapinzon.blogspot.com/',
   },

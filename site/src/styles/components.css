@@ -152,6 +152,40 @@
   background: var(--yellow);
 }
 
+/* Strip above the header: networks, visible on arrival. It scrolls away, the header stays. */
+.top-bar {
+  font-size: var(--text-sm);
+}
+
+.top-bar__links {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-5);
+}
+
+.top-bar .icon-link {
+  gap: var(--space-2);
+  color: var(--white);
+  text-decoration: none;
+}
+
+.top-bar .icon-link:hover {
+  text-decoration: underline;
+}
+
+.top-bar .icon-link__icon {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+@media (max-width: 40rem) {
+  .top-bar__links {
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+  }
+}
+
 /* ==== Header and menu ==== */
 
 .site-header {

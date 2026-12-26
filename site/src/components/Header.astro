@@ -5,6 +5,7 @@ import { site } from '@/config/site';
 import { getUi } from '@/i18n';
 import { LOCALES, localeMeta, type Locale } from '@/i18n/locales';
 import { bookingPath, localizedPath, type RouteId } from '@/i18n/routes';
+import IconLink from './IconLink.astro';
 
 interface Props {
   locale: Locale;
@@ -12,6 +13,7 @@ interface Props {
 }
 const { locale, routeId } = Astro.props;
 const ui = getUi(locale);
+const facebook = site.social.find(({ icon }) => icon === 'facebook');
 const current = localizedPath(routeId, locale);
 const items = (['tandem', 'school', 'sites', 'gift', 'faq', 'contact'] as const).map((id) => {
   const href = localizedPath(id, locale);
@@ -19,6 +21,13 @@ const items = (['tandem', 'school', 'sites', 'gift', 'faq', 'contact'] as const)
   return { href, label: ui.nav[id], state } as const;
 });
 ---
+<div class="top-bar on-dark">
+  <div class="container top-bar__links">
+    <IconLink icon="instagram" href={site.founder.instagram.url} label="Instagram" />
+    {facebook && <IconLink icon="facebook" href={facebook.url} label={facebook.label} />}
+    <IconLink icon="website" href={site.founder.website} label="Nathalia" />
+  </div>
+</div>
 <header class="site-header">
   <div class="container site-header__bar">
     <a class="site-header__logo" href={localizedPath('home', locale)}>
