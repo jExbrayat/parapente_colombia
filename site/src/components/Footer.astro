@@ -5,6 +5,7 @@ import { site } from '@/config/site';
 import { getUi } from '@/i18n';
 import type { Locale } from '@/i18n/locales';
 import { bookingPath, localizedPath } from '@/i18n/routes';
+import IconLink from './IconLink.astro';
 import WhatsAppLink from './WhatsAppLink.astro';
 
 interface Props {
@@ -36,16 +37,17 @@ const explore = ['tandem', 'school', 'sites', 'workshop', 'about', 'contact'] as
       <div>
         <h3>{ui.footer.contact}</h3>
         <ul class="links">
-          <li><a href={`tel:${site.phone}`}>{site.phoneLabel}</a></li>
-          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><IconLink icon="phone" href={`tel:${site.phone}`} label={site.phoneLabel} /></li>
+          <li><IconLink icon="email" href={`mailto:${site.email}`} label={site.email} /></li>
           <li>{site.address.street}, {site.address.city}, {site.address.region}</li>
-          <li><a href={site.mapsUrl}>{ui.actions.maps}</a></li>
+          <li><IconLink icon="maps" href={site.mapsUrl} label={ui.actions.maps} /></li>
         </ul>
       </div>
       <div>
         <h3>{ui.footer.follow}</h3>
         <ul class="links">
-          {Object.entries(site.social).map(([name, url]) => <li><a href={url}>{name}</a></li>)}
+          {site.social.map(({ icon, label, url }) => <li><IconLink icon={icon} href={url} label={label} /></li>)}
+          <li><IconLink icon="instagram" href={site.founder.instagram.url} label={site.founder.instagram.label} /></li>
         </ul>
       </div>
     </div>

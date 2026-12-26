@@ -24,7 +24,7 @@ export function businessSchema(siteUrl: URL, image: string): JsonLdObject {
       addressCountry: address.country,
     },
     hasMap: site.mapsUrl,
-    sameAs: Object.values(site.social),
+    sameAs: site.social.map(({ url }) => url),
   };
 }
 
