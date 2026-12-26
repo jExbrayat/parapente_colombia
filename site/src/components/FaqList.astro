@@ -1,0 +1,18 @@
+---
+import type { FaqItem } from '@/data/faq';
+import type { Locale } from '@/i18n/locales';
+
+interface Props {
+  items: readonly FaqItem[];
+  locale: Locale;
+}
+const { items, locale } = Astro.props;
+---
+<div class="faq">
+  {items.map(({ question, answer }) => (
+    <details>
+      <summary>{question[locale]}</summary>
+      <div class="faq__answer"><p>{answer[locale]}</p></div>
+    </details>
+  ))}
+</div>

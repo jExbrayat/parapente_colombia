@@ -1,0 +1,14 @@
+---
+import { getUi } from '@/i18n';
+import type { Offer } from '@/data/offers';
+import type { Locale } from '@/i18n/locales';
+import { formatAmount } from '@/lib/format';
+
+interface Props {
+  price: Offer['price'];
+  locale: Locale;
+}
+const { price, locale } = Astro.props;
+const ui = getUi(locale);
+---
+<p class="price">{price.from && <small>{ui.offer.from}{' '}</small>}{formatAmount(price.cents, locale)}{' '}<small>{ui.offer.perPerson}</small></p>

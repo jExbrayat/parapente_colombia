@@ -1,0 +1,45 @@
+---
+/** En-tête des pages intérieures : fil d'Ariane, titre, photo. Émet aussi le BreadcrumbList. */
+import { getUi } from '@/i18n';
+import { photos, type PhotoData, type PhotoId } from '@/data/photos';
+import type { Locale } from '@/i18n/locales';
+import { localizedPath, type RouteId } from '@/i18n/routes';
+import { breadcrumbSchema } from '@/lib/structured-data';
+import JsonLd from './JsonLd.astro';
+import Photo from './Photo.astro';
+
+interface Props {
+  locale: Locale;
+  routeId: RouteId;
+  title: string;
+  intro: string;
+  photo: PhotoId;
+  /** Nom court dans le fil d'Ariane, si le titre est un slogan. */
+  crumb?: string;
+  parent?: { routeId: RouteId; label: string };
+}
+const { locale, routeId, title, intro, photo, parent, crumb = title } = Astro.props;
+const ui = getUi(locale);
+const { focus = '50% 50%' }: PhotoData = photos[photo];
+const crumbs = [
+  { name: ui.nav.home, path: localizedPath('home', locale) },
+  ...(parent ? [{ name: parent.label, path: localizedPath(parent.routeId, locale) }] : []),
+  { name: crumb, path: localizedPath(routeId, locale) },
+];
+---
+<section class="hero hero--compact on-dark">
+  <div class="hero__text">
+    <ol class="crumbs">
+      {crumbs.map(({ name, path }, index) =>
+        index === crumbs.length - 1 ? <li aria-current="page">{name}</li> : <li><a href={path}>{name}</a></li>,
+      )}
+    </ol>
+    <h1>{title}</h1>
+    <p class="lead">{intro}</p>
+    <slot />
+  </div>
+  <div class="hero__media" style={`--focus-point:${focus}`}>
+    <Photo id={photo} locale={locale} sizes="(min-width: 56rem) 55vw, 100vw" priority />
+  </div>
+</section>
+<JsonLd data={breadcrumbSchema(crumbs.map(({ name, path }) => ({ name, url: new URL(path, Astro.site) })))} />

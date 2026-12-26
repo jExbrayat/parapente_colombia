@@ -1,0 +1,26 @@
+---
+/** Qui peut voler, quoi apporter, météo. À placer dans `.offer__main`. */
+import { getUi } from '@/i18n';
+import type { Locale } from '@/i18n/locales';
+
+interface Props {
+  locale: Locale;
+}
+const { offer } = getUi(Astro.props.locale);
+---
+<section>
+  <h2>{offer.requirements}</h2>
+  <ul class="includes">{offer.requirementsList.map((item) => <li>{item}</li>)}</ul>
+</section>
+<section>
+  <h2>{offer.exclusions}</h2>
+  <ul class="includes includes--not">{offer.exclusionsList.map((item) => <li>{item}</li>)}</ul>
+</section>
+<section>
+  <h2>{offer.bring}</h2>
+  <ul class="includes">{offer.bringList.map((item) => <li>{item}</li>)}</ul>
+</section>
+<section>
+  <h2>{offer.weather}</h2>
+  <p>{offer.weatherText}</p>
+</section>

@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import logo from '@/assets/images/logo-parapente-colombia-letras.png';
+import { getUi } from '@/i18n';
+import { offersOfKind } from '@/data/offers';
+import type { Locale } from '@/i18n/locales';
+import { localizedPath } from '@/i18n/routes';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const ui = getUi(locale);
+const flight = offersOfKind('tandem')[0];
+---
+<section class="gift">
+  <div class="rays" aria-hidden="true"></div>
+  <div class="container gift__inner">
+    <div class="gift__text">
+      <h2>{ui.home.giftTitle}</h2>
+      <p class="lead">{ui.home.giftText}</p>
+      <a class="btn btn--dark" href={localizedPath('gift', locale)}>{ui.actions.gift}</a>
+    </div>
+    <div class="voucher" aria-hidden="true">
+      <div class="voucher__top"><span>{ui.gift.voucher}</span><Image src={logo} alt="" width={120} densities={[1, 2]} /></div>
+      <div><p class="voucher__name">{flight?.name[locale]}</p><p class="voucher__people"><span>Ruitoque · Santander</span></p></div>
+    </div>
+  </div>
+</section>
