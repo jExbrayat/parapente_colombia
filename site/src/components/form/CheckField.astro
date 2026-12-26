@@ -1,0 +1,13 @@
+---
+interface Props {
+  name: string;
+}
+const { name } = Astro.props;
+---
+<div class="field">
+  <label class="check">
+    <input type="checkbox" name={name} required aria-describedby={`${name}-error`} />
+    <span><slot /></span>
+  </label>
+  <p class="field__error" id={`${name}-error`} data-error-for={name} hidden></p>
+</div>

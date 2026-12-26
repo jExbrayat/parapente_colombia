@@ -1,0 +1,19 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends Omit<HTMLAttributes<'input'>, 'name'> {
+  name: string;
+  label: string;
+  hint?: string;
+  multiline?: boolean;
+}
+const { name, label, hint, multiline = false, maxlength = 120, required, ...rest } = Astro.props;
+const describedBy = [hint && `${name}-hint`, `${name}-error`].filter(Boolean).join(' ');
+const common = { id: name, name, required, maxlength, class: 'input', 'aria-describedby': describedBy };
+---
+<div class="field">
+  <label for={name}>{label}</label>
+  {multiline ? <textarea {...common} rows="3"></textarea> : <input {...common} {...rest} />}
+  {hint && <p class="field__hint" id={`${name}-hint`}>{hint}</p>}
+  <p class="field__error" id={`${name}-error`} data-error-for={name} hidden></p>
+</div>

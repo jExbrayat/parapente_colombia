@@ -1,0 +1,18 @@
+---
+/** Coordonnées demandées seulement quand la commande part vers le backend. */
+import { getUi } from '@/i18n';
+import type { Locale } from '@/i18n/locales';
+import CheckField from './CheckField.astro';
+import TextField from './TextField.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { form } = getUi(Astro.props.locale);
+---
+<fieldset class="form" data-mode="live">
+  <TextField name="email" type="email" label={form.email} autocomplete="email" required />
+  <TextField name="phone" type="tel" label={form.phone} hint={form.phoneHelp} autocomplete="tel" required />
+  <slot />
+  <CheckField name="consent">{form.consent}</CheckField>
+</fieldset>

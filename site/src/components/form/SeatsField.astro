@@ -1,0 +1,18 @@
+---
+import { getUi } from '@/i18n';
+import type { Locale } from '@/i18n/locales';
+
+interface Props {
+  locale: Locale;
+}
+const { form } = getUi(Astro.props.locale);
+---
+<div class="step">
+  <p class="step__title" id="seats-label">{form.seats}</p>
+  <div class="quantity" role="group" aria-labelledby="seats-label">
+    <button type="button" data-seats="-1" aria-label={form.seatsLess}>−</button>
+    <output data-seats-value>1</output>
+    <button type="button" data-seats="1" aria-label={form.seatsMore}>+</button>
+  </div>
+  <p class="field__hint">{form.seatsHelp}</p>
+</div>
