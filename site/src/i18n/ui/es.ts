@@ -147,10 +147,12 @@ export const es = {
       'Nuestros pilotos tienen más de 10 años de experiencia y están certificados por la Federación Colombiana de Deportes Aéreos.',
     ],
     teamTitle: 'El equipo',
+    founderTitle: 'Sigue a Nathalia',
+    founderWebsite: 'Su sitio personal',
     team: [
       {
         name: 'Nathalia Pinzón',
-        role: 'Propietaria, piloto e instructora profesional',
+        role: 'Fundadora, piloto e instructora profesional',
         text: 'Campeona nacional de parapente de precisión y medalla de bronce mundial por equipos con la Selección Colombia en Serbia, en 2019.',
       },
       {

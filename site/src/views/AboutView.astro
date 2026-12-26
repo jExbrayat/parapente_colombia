@@ -1,6 +1,8 @@
 ---
+import IconLink from '@/components/IconLink.astro';
 import InfoList from '@/components/InfoList.astro';
 import PageHero from '@/components/PageHero.astro';
+import { site } from '@/config/site';
 import { getUi } from '@/i18n';
 import { localizedPath } from '@/i18n/routes';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -18,7 +20,14 @@ const team = ui.about.team.map(({ name, role, text }) => ({ title: name, text: `
   <section class="section on-sky">
     <div class="container split split--top">
       <div class="section-head"><h2>{ui.about.teamTitle}</h2></div>
-      <InfoList items={team} />
+      <div class="stack">
+        <InfoList items={team} />
+        <h3>{ui.about.founderTitle}</h3>
+        <div class="actions">
+          <IconLink icon="instagram" href={site.founder.instagram.url} label={site.founder.instagram.label} />
+          <IconLink icon="website" href={site.founder.website} label={ui.about.founderWebsite} />
+        </div>
+      </div>
     </div>
   </section>
   <section class="section">
